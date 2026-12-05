@@ -379,3 +379,71 @@ body[data-rol="contenido"] #contenido { order: -1; }
 .side__body > p:not(.eyebrow):not(.links) { font-size: 15px; margin: 0 0 14px; }
 .side__facts { list-style: none; padding: 0; margin: 0 0 16px; display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 14px; color: var(--muted); }
 .side__facts b { color: var(--text); font-family: var(--head); font-size: 17px; margin-right: 4px; }
+
+/* ---------- Proyectos independientes para usuarios reales (dic 2026) ----------
+   Va dentro de la lista de casos, después de Supplier Radar. Bordes finos, sin sombras ni degradados, un solo acento. */
+.ur { border-top: 1px solid var(--line); padding: 32px 0 16px; margin-top: 8px; }
+@media (min-width: 768px) { .ur { padding-top: 48px; } }
+.ur__head { max-width: 760px; margin-bottom: 24px; }
+.ur__title { font-family: var(--head); font-weight: 700; font-size: 26px; line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 10px; color: var(--text); }
+@media (min-width: 768px) { .ur__title { font-size: 32px; } }
+.ur__intro { font-size: 15px; color: var(--muted); margin: 0; }
+.ur__list { display: grid; gap: 28px; }
+.ur-card { display: grid; gap: 20px; background: var(--surface); border: 1px solid var(--line); border-radius: 4px; padding: 18px; }
+@media (min-width: 768px) { .ur-card { padding: 28px; } }
+@media (min-width: 1000px) { .ur-card { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 28px; align-items: start; } }
+.ur-card__text { min-width: 0; }
+.ur-badges { list-style: none; padding: 0; margin: 0 0 12px; display: flex; flex-wrap: wrap; gap: 8px; }
+.ur-badge { display: inline-flex; align-items: center; min-height: 24px; padding: 2px 10px; font: 500 12px/1.3 var(--sans); color: var(--muted); background: var(--layer); border: 1px solid var(--line); border-radius: 2px; }
+.ur-badge--main { color: var(--brand); background: var(--brand-tint); border-color: var(--brand); border-color: color-mix(in srgb, var(--brand) 35%, var(--surface)); }
+.ur-badge--state { background: var(--surface); border-style: dashed; border-color: var(--faint); }
+.ur-card h4 { font-family: var(--head); font-weight: 700; font-size: 22px; line-height: 1.2; letter-spacing: -0.015em; margin: 12px 0 4px; color: var(--text); }
+.ur-card__sub { font-size: 14px; color: var(--faint); margin: 0 0 4px; }
+.ur-lines { margin: 14px 0 18px; display: grid; gap: 12px; }
+.ur-lines dt { font: 600 12px/1.4 var(--sans); color: var(--muted); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 2px; }
+.ur-lines dd { margin: 0; font-size: 14.5px; line-height: 1.55; color: var(--text); }
+.ur-receipt { width: 100%; border-collapse: collapse; margin: 0 0 16px; font-size: 13px; line-height: 1.45; font-variant-numeric: tabular-nums; }
+.ur-receipt caption { text-align: left; font: 600 12px/1.4 var(--sans); color: var(--brand); text-transform: uppercase; letter-spacing: .08em; padding-bottom: 6px; }
+.ur-receipt th, .ur-receipt td { border: 1px solid var(--line); padding: 7px 10px; text-align: left; vertical-align: top; }
+.ur-receipt th { width: 150px; background: var(--layer); font-weight: 600; color: var(--text); }
+.ur-receipt td { color: var(--text); }
+@media (max-width: 520px) { .ur-receipt th { width: 104px; } }
+.ur-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: 0; }
+.ur-note { font-size: 12.5px; color: var(--faint); }
+.ur-card__visual { margin: 0; min-width: 0; }
+@media (min-width: 1000px) { .ur-card__visual { order: 0; } }
+.ur-frame { border: 1px solid var(--line); background: var(--layer); padding: 10px; }
+@media (min-width: 768px) { .ur-frame { padding: 16px; } }
+.ur-card__visual figcaption { font-size: 12px; line-height: 1.45; color: var(--faint); padding-top: 6px; }
+.ur-ba { display: grid; gap: 14px; }
+.ur-ba__label { font: 600 12px/1.4 var(--sans); color: var(--muted); text-transform: uppercase; letter-spacing: .08em; margin: 0 0 6px; }
+.ur-ba__label--after { color: var(--brand); }
+.ur-ba a { display: block; border: 1px solid var(--line); background: #ffffff; transition: border-color .12s; }
+.ur-ba a:hover { border-color: var(--brand); }
+.ur-ba img { width: 100%; }
+/* Diagramas de flujo: grises y el acento, nada más */
+.ur-flow { width: 100%; max-width: 420px; margin: 0 auto; font-family: var(--sans); }
+.ur-flow text { fill: var(--text); font-size: 14px; font-weight: 600; text-anchor: middle; }
+.ur-flow .ur-s { fill: var(--muted); font-size: 12.5px; font-weight: 400; }
+.ur-flow rect { fill: var(--surface); stroke: var(--line); stroke-width: 1.5; }
+.ur-flow .ur-key rect { fill: var(--brand-tint); stroke: var(--brand); }
+.ur-flow .ur-key text { fill: var(--brand); }
+.ur-flow .ur-tag { fill: var(--brand); }
+.ur-ln { fill: none; stroke: var(--faint); stroke-width: 1.5; }
+.ur-ar { fill: var(--faint); }
+
+/* Operaciones con IA (dic 2026): usa las mismas piezas ur-*; sube al inicio de los casos con los roles de IA y contenido */
+body[data-rol="ia"] #operaciones-ia,
+body[data-rol="contenido"] #operaciones-ia { order: -1; }
+@media print {
+  .ur-card { grid-template-columns: 1fr !important; break-inside: avoid; }
+  .ur-card__visual { display: none; }
+}
+
+/* Más análisis de datos (dic 2026): Olist y Vuelos usan la tarjeta .case dentro de un bloque .ur, con el crédito de los datos bajo la imagen */
+.case__fig { margin: 0; }
+.case__credit { font-size: 12px; line-height: 1.45; color: var(--faint); padding-top: 6px; }
+/* Con el rol de datos, los casos suben antes de la demo y el análisis de datos va primero */
+body[data-rol="datos"] #casos,
+body[data-rol="datos"] .case--comercio,
+body[data-rol="datos"] #mas-datos { order: -1; }

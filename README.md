@@ -1,14 +1,14 @@
 # Portafolio · Sergio García
 
-**[dsergio909.github.io](https://dsergio909.github.io/)** · Automatización de procesos, análisis de datos, agentes de IA y contenido con IA. Bogotá, Colombia.
+**[dsergio909.github.io](https://dsergio909.github.io/)** · Análisis de datos, automatización de procesos, agentes de IA y contenido con IA. Bogotá, Colombia.
 
-Sitio estático en español e inglés con cinco casos (Comercio exterior de Colombia, Supplier Radar, Supplier Scout, Mesa de Cotejo y FoxyMaker3D), cada uno con problema, qué hice, lo que decidí y por qué, resultados con fuente y lo que aún falta. Debajo, en «También hice», el [Ojo del mundo](https://github.com/Dsergio909/ojo-del-mundo): un servidor MCP para que Claude vea un mundo de Minecraft en 3D.
+Sitio estático en español e inglés con cinco casos (Comercio exterior de Colombia, Supplier Radar, Supplier Scout, Mesa de Cotejo y FoxyMaker3D), cada uno con problema, qué hice, lo que decidí y por qué, resultados con fuente y lo que aún falta. Justo después de Comercio exterior, el bloque «Más análisis de datos» trae dos análisis más con el mismo formato: [Olist](https://github.com/Dsergio909/olist-logistica-sql) (dónde se demoran las entregas) y [vuelos en Colombia](https://github.com/Dsergio909/vuelos-colombia). Además, tres proyectos independientes para usuarios reales, contados con datos inventados, y el flujo de videos de producto con IA que dirijo colaborando con FoxyMaker3D. Debajo, en «También hice», el [Ojo del mundo](https://github.com/Dsergio909/ojo-del-mundo): un servidor MCP para que Claude vea un mundo de Minecraft en 3D.
 
 ## Lo que lo hace distinto
 
-- **Una vista por rol.** Quien revisa elige el rol que está cubriendo (automatización, compras y datos, operaciones con IA o contenido con IA) y la página pone primero lo que le sirve. Cada vista tiene su enlace, así que se puede mandar uno distinto en cada postulación:
-  - `https://dsergio909.github.io/?rol=automatizacion`
+- **Una vista por rol.** Quien revisa elige el rol que está cubriendo (análisis de datos, automatización de procesos, operaciones con IA o contenido con IA) y la página pone primero lo que le sirve. Cada vista tiene su enlace, así que se puede mandar uno distinto en cada postulación:
   - `https://dsergio909.github.io/?rol=datos`
+  - `https://dsergio909.github.io/?rol=automatizacion`
   - `https://dsergio909.github.io/?rol=ia`
   - `https://dsergio909.github.io/?rol=contenido`
   - Agrega `&lang=en` para abrirla en inglés, por ejemplo `?rol=ia&lang=en`.
@@ -53,11 +53,11 @@ media/reels/        3 reels en bucle (mp4), sus portadas (jpg) y reels.json con 
 >
 > El tercero, la Mesa de Cotejo, nace de una ley nueva: desde noviembre de 2026, si una entidad de crédito no responde un reclamo por suplantación en 15 días hábiles, el reclamo se entiende resuelto a favor del cliente. Hice una mesa que calcula cada plazo con los festivos de Colombia, compara lo que se recibió al aprobar el crédito con lo que trae el cliente y une los casos que comparten dispositivo o asesor. Las fechas las calcula código, nunca la IA, y no hay botón de rechazar, porque eso solo lo decide un juez. Tiene 109 pruebas, 37 de ellas contra un calendario de festivos escrito a mano.
 >
-> El cuarto es mi negocio de impresión 3D, donde agentes de IA hacen diseño y marketing y yo dirijo y verifico. Ahí aprendí a medir antes de agrandar: lancé 189 agentes al tiempo y 165 no terminaron; con 9 bien acotados, terminaron los 9.
+> El cuarto es FoxyMaker3D, un taller de impresión 3D con el que colaboro. Ahí agentes de IA hacen diseño y marketing y yo dirijo y verifico. Ahí aprendí a medir antes de agrandar: lancé 189 agentes al tiempo y 165 no terminaron; con 9 bien acotados, terminaron los 9.
 >
 > Y cada caso dice qué le falta, porque prefiero que lo sepan por mí.»
 
-Si preguntan por qué el sitio tiene «vistas por rol»: postulo a roles distintos (automatización, compras, IA, contenido) y en vez de cuatro portafolios hice uno que se reordena según quien lo mire, con un enlace para cada rol.
+Si preguntan por qué el sitio tiene «vistas por rol»: postulo a roles distintos (análisis de datos, automatización, IA, contenido) y en vez de cuatro portafolios hice uno que se reordena según quien lo mire, con un enlace para cada rol.
 
 ## Créditos
 
