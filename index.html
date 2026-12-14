@@ -379,6 +379,180 @@
         </div>
       </section>
 
+      <!-- PROYECTOS PROPIOS: DATOS Y AUTOMATIZACIÓN -->
+      <section class="ur" id="proyectos-propios" aria-labelledby="pp-titulo">
+        <header class="ur__head">
+          <p class="eyebrow"><span class="es">Proyectos propios · Datos inventados o públicos</span><span class="en">Own projects · Made-up or public data</span></p>
+          <h3 class="ur__title" id="pp-titulo"><span class="es">Más proyectos de datos y automatización</span><span class="en">More data and automation projects</span></h3>
+          <p class="ur__intro"><span class="es">Tres proyectos que armé por mi cuenta. El código lo escribió Claude Code; yo definí el problema, dirigí y revisé cada cifra contra los resultados de las pruebas. Los datos son inventados, salvo la muestra pública de GA4 de Google. Cada tarjeta dice qué corrió de verdad y qué falta.</span><span class="en">Three projects I built on my own. Claude Code wrote the code; I defined the problem, directed and checked every figure against the test results. The data is made up, except for Google's public GA4 sample. Each card says what actually ran and what is missing.</span></p>
+        </header>
+
+        <div class="ur__list">
+
+          <!-- PROYECTO PROPIO 1: GA4 Y BIGQUERY -->
+          <article class="ur-card" id="pp-ga4" aria-labelledby="t-pp-ga4">
+            <div class="ur-card__text">
+              <ul class="ur-badges">
+                <li class="ur-badge ur-badge--main"><span class="es">Proyecto propio · Muestra pública de Google</span><span class="en">Own project · Google public sample</span></li>
+                <li class="ur-badge"><span class="es">Análisis de datos</span><span class="en">Data analysis</span></li>
+                <li class="ur-badge ur-badge--state"><span class="es">En curso</span><span class="en">In progress</span></li>
+              </ul>
+              <h4 id="t-pp-ga4"><span class="es">Cuadre de ingresos y embudo con BigQuery</span><span class="en">Revenue reconciliation and funnel with BigQuery</span></h4>
+              <p class="ur-card__sub"><span class="es">SQL en BigQuery sobre la muestra pública de GA4</span><span class="en">SQL in BigQuery on the public GA4 sample</span></p>
+              <dl class="ur-lines">
+                <div><dt><span class="es">Problema</span><span class="en">Problem</span></dt>
+                  <dd><span class="es">Una tienda en línea tiene dos ingresos del trimestre y no coinciden. Uno suma lo que dice cada compra y el otro suma cada producto vendido. Tampoco sabe en qué paso del sitio se pierde la compra. La historia es inventada; los datos son la muestra pública de Google.</span><span class="en">An online store has two quarterly revenue figures and they don't match. One adds up what each purchase says and the other adds up every product sold. It also doesn't know at which step of the site the purchase gets lost. The story is made up; the data is Google's public sample.</span></dd></div>
+                <div><dt><span class="es">Qué dirigí</span><span class="en">What I directed</span></dt>
+                  <dd><span class="es">8 consultas SQL. La primera mide qué tan sucios vienen los datos. El cuadre pone cada compra en un solo tipo de diferencia: sin id, duplicada, sin productos, cuadra o difiere. El embudo es ordenado: un paso solo cuenta si el anterior pasó antes. Y cada consulta tiene un tope de costo antes de correr.</span><span class="en">8 SQL queries. The first one measures how dirty the data is. The reconciliation puts each purchase into a single type of difference: no id, duplicate, no products, matches or differs. The funnel is ordered: a step only counts if the previous one happened first. And every query has a cost cap before it runs.</span></dd></div>
+                <div><dt><span class="es">Lo que atrapó la auditoría</span><span class="en">What the audit caught</span></dt>
+                  <dd><span class="es">La primera consulta de productos agrupaba por id. En la muestra, ver un producto y comprarlo casi nunca llegan con el mismo id, así que la tasa de compra salía en cero casi siempre.</span><span class="en">The first products query grouped by id. In the sample, viewing a product and buying it almost never come with the same id, so the purchase rate came out as zero almost every time.</span></dd></div>
+              </dl>
+              <table class="ur-receipt">
+                <caption><span class="es">Recibo de auditoría</span><span class="en">Audit receipt</span></caption>
+                <tbody>
+                  <tr><th scope="row"><span class="es">Resultado medido</span><span class="en">Measured result</span></th>
+                    <td><span class="es">Corrió en BigQuery el 14 de diciembre de 2026. Los dos ingresos difieren en 55 dólares sobre 5.692 compras, pero el total engaña: 833 compras dan 78 de más y 906 sin id van al revés, -33. Casi una de cada seis compras (15,92&nbsp;%) no trae id</span><span class="en">Ran in BigQuery on December 14, 2026. The two revenue figures differ by 55 dollars over 5,692 purchases, but the total is misleading: 833 purchases add 78 too much and 906 with no id go the other way, -33. Almost one in six purchases (15.92%) has no id</span></td></tr>
+                  <tr><th scope="row"><span class="es">Pruebas</span><span class="en">Tests</span></th>
+                    <td><span class="es">142 pruebas aprobadas, 0 fallidas · cada consulta, probada con eventos ficticios y respuestas calculadas a mano · en la consola de BigQuery, las 8 pruebas coincidieron con 0 B leídos</span><span class="en">142 tests passed, 0 failed · every query tested with fictional events and answers worked out by hand · in the BigQuery console, all 8 tests matched with 0 B read</span></td></tr>
+                  <tr><th scope="row"><span class="es">Qué arreglamos</span><span class="en">What we fixed</span></th>
+                    <td><span class="es">La consulta de productos ahora agrupa por el nombre limpio del producto. Se volvió a correr y su prueba da 3 de 3 filas</span><span class="en">The products query now groups by the clean product name. It was rerun and its test gives 3 of 3 rows</span></td></tr>
+                  <tr><th scope="row"><span class="es">Lo que falta</span><span class="en">What is missing</span></th>
+                    <td><span class="es">El tablero de Data Studio y la hoja que lo alimenta todavía no están hechos. La tasa de compra por producto es un piso, no una medida exacta. Y falta decidir si los resultados se pueden publicar: no encontré la licencia de la muestra.</span><span class="en">The Data Studio dashboard and the sheet that feeds it aren't built yet. The purchase rate per product is a floor, not an exact measure. And I still need to decide whether the results can be published: I didn't find the sample's license.</span></td></tr>
+                </tbody>
+              </table>
+              <p class="ur-actions">
+                <a class="btn btn--small" href="https://github.com/Dsergio909/ga4-cuadre-embudo-bigquery" rel="noopener"><span class="es">Código ↗</span><span class="en">Code ↗</span></a>
+                <span class="ur-note"><span class="es">Datos: muestra pública de GA4 de Google · Ninguna cifra describe la tienda real</span><span class="en">Data: Google's public GA4 sample · No figure describes the real store</span></span>
+              </p>
+            </div>
+            <figure class="ur-card__visual">
+              <div class="ur-frame">
+                <svg viewBox="0 0 400 404" role="img" aria-labelledby="pp-dg-ga4-t" class="ur-flow">
+                  <title id="pp-dg-ga4-t" data-en-text="Flow of the analysis: the public GA4 sample in BigQuery, a data quality check, the purchase-by-purchase reconciliation and the ordered funnel, results in CSV and every README figure checked by a test. The dashboard is still pending">Flujo del análisis: la muestra pública de GA4 en BigQuery, una revisión de calidad de los datos, el cuadre compra por compra y el embudo ordenado, resultados en CSV y cada cifra del README comprobada por una prueba. El tablero sigue pendiente</title>
+                  <path class="ur-ln" d="M200 60 V80 M200 136 V146 H100 M200 146 H300 M100 146 V156 M300 146 V156 M100 212 V222 H300 V212 M200 222 V232 M200 288 V308"/>
+                  <path class="ur-ar" d="M195 79 L200 86 L205 79 Z M95 155 L100 162 L105 155 Z M295 155 L300 162 L305 155 Z M195 231 L200 238 L205 231 Z M195 307 L200 314 L205 307 Z"/>
+                  <g><rect x="50" y="10" width="300" height="50"/><text x="200" y="31"><tspan class="es">Muestra pública de GA4</tspan><tspan class="en">Public GA4 sample</tspan></text><text x="200" y="50" class="ur-s"><tspan class="es">en BigQuery, con tope de costo</tspan><tspan class="en">in BigQuery, with a cost cap</tspan></text></g>
+                  <g><rect x="50" y="86" width="300" height="50"/><text x="200" y="107"><tspan class="es">Calidad de los datos</tspan><tspan class="en">Data quality</tspan></text><text x="200" y="126" class="ur-s"><tspan class="es">ids que faltan, repetidos y relleno</tspan><tspan class="en">missing ids, repeats and fillers</tspan></text></g>
+                  <g><rect x="10" y="162" width="180" height="50"/><text x="100" y="183"><tspan class="es">Cuadre</tspan><tspan class="en">Reconciliation</tspan></text><text x="100" y="202" class="ur-s"><tspan class="es">compra por compra</tspan><tspan class="en">purchase by purchase</tspan></text></g>
+                  <g><rect x="210" y="162" width="180" height="50"/><text x="300" y="183"><tspan class="es">Embudo ordenado</tspan><tspan class="en">Ordered funnel</tspan></text><text x="300" y="202" class="ur-s"><tspan class="es">paso a paso, por sesión</tspan><tspan class="en">step by step, per session</tspan></text></g>
+                  <g><rect x="50" y="238" width="300" height="50"/><text x="200" y="259"><tspan class="es">Resultados en CSV</tspan><tspan class="en">Results in CSV</tspan></text><text x="200" y="278" class="ur-s"><tspan class="es">con la huella de cada consulta</tspan><tspan class="en">with each query's fingerprint</tspan></text></g>
+                  <g class="ur-key"><rect x="50" y="314" width="300" height="50"/><text x="200" y="335"><tspan class="es">Cada cifra, con su prueba</tspan><tspan class="en">Every figure, with its test</tspan></text><text x="200" y="354" class="ur-s"><tspan class="es">ninguna se escribe a mano</tspan><tspan class="en">none is typed by hand</tspan></text></g>
+                  <text x="200" y="392" class="ur-s ur-tag"><tspan class="es">Pendiente: el tablero de Data Studio</tspan><tspan class="en">Pending: the Data Studio dashboard</tspan></text>
+                </svg>
+              </div>
+              <figcaption><span class="es">Diagrama del flujo. Datos públicos de Google; no contiene datos de personas.</span><span class="en">Flow diagram. Google public data; it contains no personal data.</span></figcaption>
+            </figure>
+          </article>
+
+          <!-- PROYECTO PROPIO 2: CONCILIACIÓN CON POWER AUTOMATE -->
+          <article class="ur-card" id="pp-conciliacion" aria-labelledby="t-pp-conciliacion">
+            <div class="ur-card__text">
+              <ul class="ur-badges">
+                <li class="ur-badge ur-badge--main"><span class="es">Proyecto propio · Datos inventados</span><span class="en">Own project · Made-up data</span></li>
+                <li class="ur-badge"><span class="es">Análisis de datos</span><span class="en">Data analysis</span></li>
+                <li class="ur-badge"><span class="es">Automatización de procesos</span><span class="en">Process automation</span></li>
+                <li class="ur-badge ur-badge--state"><span class="es">En prueba</span><span class="en">Being tested</span></li>
+              </ul>
+              <h4 id="t-pp-conciliacion"><span class="es">Conciliación de recaudos de tres bancos</span><span class="en">Payment reconciliation across three banks</span></h4>
+              <p class="ur-card__sub"><span class="es">Microsoft Power Automate para escritorio → SQL → Excel</span><span class="en">Microsoft Power Automate for desktop → SQL → Excel</span></p>
+              <dl class="ur-lines">
+                <div><dt><span class="es">Problema</span><span class="en">Problem</span></dt>
+                  <dd><span class="es">Una distribuidora inventada recibe cada mañana los extractos de tres bancos, cada uno con su formato. Alguien los cruza a mano contra las facturas pendientes. Es lento y se equivoca fácil: el mismo pago llega dos veces, una fecha no existe, un archivo viene vacío.</span><span class="en">A made-up distributor gets statements from three banks every morning, each in its own format. Someone matches them by hand against the open invoices. It is slow and easy to get wrong: the same payment arrives twice, a date doesn't exist, a file comes in empty.</span></dd></div>
+                <div><dt><span class="es">Qué dirigí</span><span class="en">What I directed</span></dt>
+                  <dd><span class="es">Un flujo que lee los extractos, aparta los repetidos y los que no se pueden leer, y valida cada fila. Pasa los dólares a pesos con la TRM oficial y concilia con SQL. Deja un Excel, un resumen y una bitácora, también si algo falla. Sembré a propósito 13 fallas de las que pasan en la vida real.</span><span class="en">A flow that reads the statements, sets aside repeated and unreadable files, and validates every row. It converts dollars to pesos with the official exchange rate (TRM) and reconciles with SQL. It leaves an Excel file, a summary and a log, even when something fails. I planted 13 real-life failures on purpose.</span></dd></div>
+                <div><dt><span class="es">Lo que atrapó la auditoría</span><span class="en">What the audit caught</span></dt>
+                  <dd><span class="es">La primera corrida, el 12 de diciembre, terminó en FALLO. Contó la línea vacía del final de cada extracto como una fila y no pudo leer las fechas de la TRM.</span><span class="en">The first run, on December 12, ended in FAILURE. It counted the empty line at the end of each statement as a row and couldn't read the exchange rate dates.</span></dd></div>
+              </dl>
+              <table class="ur-receipt">
+                <caption><span class="es">Recibo de auditoría</span><span class="en">Audit receipt</span></caption>
+                <tbody>
+                  <tr><th scope="row"><span class="es">Resultado medido</span><span class="en">Measured result</span></th>
+                    <td><span class="es">Corrió de verdad el 14 de diciembre de 2026 en 3 escenarios, con 0 diferencias contra lo esperado. En el escenario limpio: 539 filas leídas, 512 aceptadas y 27 rechazadas con su motivo</span><span class="en">Actually ran on December 14, 2026 in 3 scenarios, with 0 differences from what was expected. In the clean scenario: 539 rows read, 512 accepted and 27 rejected with their reason</span></td></tr>
+                  <tr><th scope="row"><span class="es">Pruebas</span><span class="en">Tests</span></th>
+                    <td><span class="es">Un verificador aparte rehace la conciliación en Python y la compara fila por fila · el SQL contra ese verificador: 512 de 512 filas, 0 diferencias</span><span class="en">A separate checker redoes the reconciliation in Python and compares it row by row · the SQL against that checker: 512 of 512 rows, 0 differences</span></td></tr>
+                  <tr><th scope="row"><span class="es">Qué arreglamos</span><span class="en">What we fixed</span></th>
+                    <td><span class="es">Las dos fallas de la primera corrida se corrigieron en el texto del flujo. La corrida del 14 de diciembre lo confirmó</span><span class="en">Both failures from the first run were fixed in the flow's text. The December 14 run confirmed it</span></td></tr>
+                  <tr><th scope="row"><span class="es">Lo que falta</span><span class="en">What is missing</span></th>
+                    <td><span class="es">Después de esa corrida cambiaron dos subflujos, y no se han vuelto a correr. Nadie ha revisado en pantalla el resumen HTML. Y corre en un solo PC, con alguien presente: la versión en la nube no se construyó.</span><span class="en">Two subflows changed after that run and haven't been run again. Nobody has reviewed the HTML summary on screen. And it runs on a single PC, with someone present: the cloud version wasn't built.</span></td></tr>
+                </tbody>
+              </table>
+              <p class="ur-actions">
+                <a class="btn btn--small" href="https://github.com/Dsergio909/pad-conciliacion-recaudos" rel="noopener"><span class="es">Código ↗</span><span class="en">Code ↗</span></a>
+                <span class="ur-note"><span class="es">Empresa, clientes, bancos y pagos inventados · La TRM sí es la oficial</span><span class="en">Made-up company, customers, banks and payments · The exchange rate is the official one</span></span>
+              </p>
+            </div>
+            <figure class="ur-card__visual">
+              <div class="ur-frame">
+                <svg viewBox="0 0 400 448" role="img" aria-labelledby="pp-dg-pad-t" class="ur-flow">
+                  <title id="pp-dg-pad-t" data-en-text="Flow of the reconciliation: statements from three banks, repeated and damaged files set aside, every row validated, exchange rate and SQL reconciliation, Excel, summary and log, and a separate checker that compares everything row by row">Flujo de la conciliación: extractos de tres bancos, archivos repetidos y dañados apartados, cada fila validada, TRM y conciliación en SQL, Excel, resumen y bitácora, y un verificador aparte que lo compara todo fila por fila</title>
+                  <path class="ur-ln" d="M200 60 V80 M200 136 V156 M200 212 V232 M200 288 V308 M200 364 V384"/>
+                  <path class="ur-ar" d="M195 79 L200 86 L205 79 Z M195 155 L200 162 L205 155 Z M195 231 L200 238 L205 231 Z M195 307 L200 314 L205 307 Z M195 383 L200 390 L205 383 Z"/>
+                  <g><rect x="50" y="10" width="300" height="50"/><text x="200" y="31"><tspan class="es">Extractos de 3 bancos</tspan><tspan class="en">Statements from 3 banks</tspan></text><text x="200" y="50" class="ur-s"><tspan class="es">cada uno con su formato</tspan><tspan class="en">each in its own format</tspan></text></g>
+                  <g><rect x="50" y="86" width="300" height="50"/><text x="200" y="107"><tspan class="es">Aparta repetidos y dañados</tspan><tspan class="en">Sets aside repeats and damage</tspan></text><text x="200" y="126" class="ur-s"><tspan class="es">huella del archivo y cuarentena</tspan><tspan class="en">file fingerprint and quarantine</tspan></text></g>
+                  <g><rect x="50" y="162" width="300" height="50"/><text x="200" y="183"><tspan class="es">Valida cada fila</tspan><tspan class="en">Validates every row</tspan></text><text x="200" y="202" class="ur-s"><tspan class="es">las malas van a rechazos, con su motivo</tspan><tspan class="en">bad ones are rejected, with a reason</tspan></text></g>
+                  <g><rect x="50" y="238" width="300" height="50"/><text x="200" y="259"><tspan class="es">TRM y conciliación en SQL</tspan><tspan class="en">Exchange rate and SQL matching</tspan></text><text x="200" y="278" class="ur-s"><tspan class="es">exacta, parcial, sobrepago o sin referencia</tspan><tspan class="en">exact, partial, overpaid or unreferenced</tspan></text></g>
+                  <g><rect x="50" y="314" width="300" height="50"/><text x="200" y="335"><tspan class="es">Excel, resumen y bitácora</tspan><tspan class="en">Excel, summary and log</tspan></text><text x="200" y="354" class="ur-s"><tspan class="es">también si algo falla</tspan><tspan class="en">even when something fails</tspan></text></g>
+                  <g class="ur-key"><rect x="50" y="390" width="300" height="50"/><text x="200" y="411"><tspan class="es">Verificador aparte en Python</tspan><tspan class="en">Separate checker in Python</tspan></text><text x="200" y="430" class="ur-s"><tspan class="es">lo compara todo fila por fila</tspan><tspan class="en">compares everything row by row</tspan></text></g>
+                </svg>
+              </div>
+              <figcaption><span class="es">Diagrama del flujo. No contiene empresas, marcas ni datos reales.</span><span class="en">Flow diagram. It contains no companies, brands or real data.</span></figcaption>
+            </figure>
+          </article>
+
+          <!-- PROYECTO PROPIO 3: EMBUDO DE ADMISIÓN CON CRM -->
+          <article class="ur-card" id="pp-admision" aria-labelledby="t-pp-admision">
+            <div class="ur-card__text">
+              <ul class="ur-badges">
+                <li class="ur-badge ur-badge--main"><span class="es">Proyecto propio · Datos inventados</span><span class="en">Own project · Made-up data</span></li>
+                <li class="ur-badge"><span class="es">Automatización de procesos</span><span class="en">Process automation</span></li>
+                <li class="ur-badge ur-badge--state"><span class="es">En prueba</span><span class="en">Being tested</span></li>
+              </ul>
+              <h4 id="t-pp-admision"><span class="es">Embudo de admisión con CRM</span><span class="en">Admissions funnel with a CRM</span></h4>
+              <p class="ur-card__sub">n8n → HubSpot → Airtable</p>
+              <dl class="ur-lines">
+                <div><dt><span class="es">Problema</span><span class="en">Problem</span></dt>
+                  <dd><span class="es">Las solicitudes de un instituto inventado llegan por un formulario y alguien las copia a mano a un Excel. Cada quien escribe distinto, hay repetidas y nadie sabe a quién ya se llamó.</span><span class="en">Applications to a made-up institute arrive through a form and someone copies them by hand into Excel. Everyone types differently, there are duplicates and nobody knows who has already been called.</span></dd></div>
+                <div><dt><span class="es">Qué dirigí</span><span class="en">What I directed</span></dt>
+                  <dd><span class="es">La solicitud entra por un webhook de n8n y se valida. Queda en HubSpot como contacto y negocio, se copia a Airtable y a la persona le llega un correo. Lo que no puede entrar va a una cola de revisión con su motivo. Dos flujos diarios mandan recordatorios y calculan la conversión entre etapas.</span><span class="en">The application comes in through an n8n webhook and gets validated. It lands in HubSpot as a contact and a deal, it is copied to Airtable and the person gets an email. Whatever can't get in goes to a review queue with its reason. Two daily flows send reminders and work out the conversion between stages.</span></dd></div>
+                <div><dt><span class="es">Lo que atrapó la auditoría</span><span class="en">What the audit caught</span></dt>
+                  <dd><span class="es">Las solicitudes sin autorización de datos no quedaban en el historial de n8n. Pero buscando byte por byte en el archivo de su base, sus datos sí aparecían.</span><span class="en">Applications without data consent didn't stay in n8n's history. But searching byte by byte in its database file, their data did show up.</span></dd></div>
+              </dl>
+              <table class="ur-receipt">
+                <caption><span class="es">Recibo de auditoría</span><span class="en">Audit receipt</span></caption>
+                <tbody>
+                  <tr><th scope="row"><span class="es">Resultado medido</span><span class="en">Measured result</span></th>
+                    <td><span class="es">Contra un simulador de HubSpot y Airtable, 60 de 60 solicitudes terminaron donde debían: 38 entraron al CRM, 16 quedaron en revisión con su motivo y 6 duplicadas no crearon nada. Mandadas otra vez, no se duplicó nada</span><span class="en">Against a HubSpot and Airtable simulator, 60 of 60 applications ended up where they should: 38 went into the CRM, 16 went to review with their reason and 6 duplicates created nothing. Sent again, nothing was duplicated</span></td></tr>
+                  <tr><th scope="row"><span class="es">Pruebas</span><span class="en">Tests</span></th>
+                    <td><span class="es">74 pruebas unitarias · con 8 fallos de las API metidos a propósito, no se perdió ninguna solicitud · 46 cifras del informe recalculadas aparte, 0 diferencias</span><span class="en">74 unit tests · with 8 API failures injected on purpose, no application was lost · 46 report figures recalculated separately, 0 differences</span></td></tr>
+                  <tr><th scope="row"><span class="es">Qué arreglamos</span><span class="en">What we fixed</span></th>
+                    <td><span class="es">Al final, la prueba apaga n8n, compacta la base y vuelve a buscar: no queda ningún dato de esas personas</span><span class="en">At the end, the test shuts n8n down, compacts the database and searches again: no data from those people is left</span></td></tr>
+                  <tr><th scope="row"><span class="es">Lo que falta</span><span class="en">What is missing</span></th>
+                    <td><span class="es">No lo he probado con cuentas reales de HubSpot y Airtable: el programa para hacerlo ya está, pero esa corrida no se ha hecho. Y el webhook no tiene protección contra spam.</span><span class="en">I haven't tested it with real HubSpot and Airtable accounts: the program to do it is ready, but that run hasn't happened. And the webhook has no spam protection.</span></td></tr>
+                </tbody>
+              </table>
+              <p class="ur-actions">
+                <a class="btn btn--small" href="https://github.com/Dsergio909/embudo-admision-crm" rel="noopener"><span class="es">Código ↗</span><span class="en">Code ↗</span></a>
+                <span class="ur-note"><span class="es">El instituto, las personas, los correos y los celulares son inventados</span><span class="en">The institute, people, emails and phone numbers are made up</span></span>
+              </p>
+            </div>
+            <figure class="ur-card__visual">
+              <div class="ur-frame ur-ba">
+                <div>
+                  <p class="ur-ba__label"><span class="es">Antes: la hoja de Excel llevada a mano</span><span class="en">Before: the spreadsheet kept by hand</span></p>
+                  <a href="img/proyectos-admision-antes.webp" aria-label="Ver en grande la captura de antes" data-en-aria-label="View the before screenshot full size"><img src="img/proyectos-admision-antes.webp" width="976" height="336" loading="lazy" decoding="async" alt="Antes, con datos ficticios: hoja de inscritos llevada a mano, con nombres escritos de formas distintas, celulares en varios formatos, ciudades en minúscula y notas como «repetido??» y «ya pagó?»" data-en-alt="Before, with fictional data: a sign-up sheet kept by hand, with names written in different ways, phone numbers in several formats, lowercase cities and notes like «duplicate??» and «already paid?»"></a>
+                </div>
+                <div>
+                  <p class="ur-ba__label ur-ba__label--after"><span class="es">Después: el informe del embudo sale solo</span><span class="en">After: the funnel report builds itself</span></p>
+                  <a href="img/proyectos-admision-despues.webp" aria-label="Ver en grande la captura de después" data-en-aria-label="View the after screenshot full size"><img src="img/proyectos-admision-despues.webp" width="770" height="336" loading="lazy" decoding="async" alt="Después, con datos de la prueba contra el simulador: informe del embudo con los negocios por etapa, cuántos llegaron a cada una, la conversión desde la anterior y la mediana de días en la etapa" data-en-alt="After, with data from the simulator test: funnel report with deals per stage, how many reached each one, the conversion from the previous stage and the median days in the stage"></a>
+                </div>
+              </div>
+              <figcaption><span class="es">Capturas del repositorio con datos 100&nbsp;% inventados. El instituto no existe.</span><span class="en">Repository screenshots with 100% made-up data. The institute doesn't exist (screenshots in Spanish).</span></figcaption>
+            </figure>
+          </article>
+
+        </div>
+      </section>
+
       <!-- CASO 02 -->
       <article class="case case--radar" id="caso-radar" aria-labelledby="t-radar">
         <div class="case__media">
