@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Sergio García · Análisis de datos, automatización de procesos e IA</title>
-<meta name="description" content="Portafolio de Sergio García (Bogotá): análisis de datos, automatización de procesos, agentes de IA y contenido con IA. Cinco casos con demo, código y resultados verificables, dos análisis de datos más (Olist y vuelos en Colombia) y tres proyectos independientes para usuarios reales.">
+<meta name="description" content="Portafolio de Sergio García (Bogotá): análisis de datos, automatización de procesos, agentes de IA y contenido con IA. Casos con código y resultados verificables, análisis con datos públicos (DANE, Olist, vuelos y GA4), automatizaciones con datos inventados y tres proyectos independientes para usuarios reales.">
 <meta name="author" content="Sergio García">
 <meta name="theme-color" content="#f7f7f5">
 <link rel="canonical" href="https://dsergio909.github.io/">
@@ -14,7 +14,7 @@
 <meta property="og:type" content="profile">
 <meta property="og:site_name" content="Sergio García">
 <meta property="og:title" content="Sergio García · Analizo datos y automatizo procesos con IA">
-<meta property="og:description" content="Cinco casos con demo, código y resultados verificables: el comercio exterior de Colombia con SQL y Power BI, Supplier Radar, Supplier Scout, la Mesa de Cotejo y un taller de impresión 3D con el que colaboro, operado con agentes de IA. Además, dos análisis de datos más (Olist y vuelos en Colombia) y tres proyectos independientes para usuarios reales.">
+<meta property="og:description" content="Casos con código y resultados verificables: el comercio exterior de Colombia con SQL y Power BI, Supplier Radar, Supplier Scout, la Mesa de Cotejo y un taller de impresión 3D con el que colaboro, operado con agentes de IA. Además, más análisis de datos y automatizaciones (Olist, vuelos en Colombia, GA4 con BigQuery, conciliación con Power Automate y admisión con CRM) y tres proyectos independientes para usuarios reales.">
 <meta property="og:url" content="https://dsergio909.github.io/">
 <meta property="og:image" content="https://dsergio909.github.io/img/og.png">
 <meta property="og:image:width" content="1200">
@@ -90,7 +90,7 @@
         </p>
         <div class="cta">
           <a class="btn btn--primary" href="#pruebalo"><span class="es">Pruébalo en 20 segundos</span><span class="en">Try it in 20 seconds</span></a>
-          <a class="btn" href="#casos"><span class="es">Ver los 5 casos</span><span class="en">See the 5 case studies</span></a>
+          <a class="btn" href="#casos"><span class="es">Ver los casos</span><span class="en">See the case studies</span></a>
           <a class="btn btn--ghost" href="mailto:dsergio909@gmail.com"><span class="es">Escríbeme</span><span class="en">Email me</span></a>
         </div>
         <p class="meta-line"><span class="dot" aria-hidden="true"></span><span class="es">Disponible · remoto o híbrido · Bogotá · Inglés B2</span><span class="en">Open to work · remote or hybrid · Bogotá · English B2</span> · <a href="https://linkedin.com/in/sergio-david-garcia-celis-836b8a250" rel="noopener">LinkedIn</a> · <a href="https://github.com/Dsergio909" rel="noopener">GitHub</a></p>
@@ -253,7 +253,7 @@
   <div class="wrap">
     <header class="sec-head">
       <p class="eyebrow"><span class="es">Casos</span><span class="en">Case studies</span></p>
-      <h2 id="casos-titulo"><span class="es">Cinco problemas reales, lo que hice y lo que falta</span><span class="en">Five real problems, what I did and what is still missing</span></h2>
+      <h2 id="casos-titulo"><span class="es">Qué problema había, qué hice y qué falta</span><span class="en">What the problem was, what I did and what is still missing</span></h2>
     </header>
 
     <div class="cases">
@@ -413,11 +413,11 @@
                   <tr><th scope="row"><span class="es">Resultado medido</span><span class="en">Measured result</span></th>
                     <td><span class="es">Corrió en BigQuery el 14 de diciembre de 2026. Los dos ingresos difieren en 55 dólares sobre 5.692 compras, pero el total engaña: 833 compras dan 78 de más y 906 sin id van al revés, -33. Casi una de cada seis compras (15,92&nbsp;%) no trae id</span><span class="en">Ran in BigQuery on December 14, 2026. The two revenue figures differ by 55 dollars over 5,692 purchases, but the total is misleading: 833 purchases add 78 too much and 906 with no id go the other way, -33. Almost one in six purchases (15.92%) has no id</span></td></tr>
                   <tr><th scope="row"><span class="es">Pruebas</span><span class="en">Tests</span></th>
-                    <td><span class="es">142 pruebas aprobadas, 0 fallidas · cada consulta, probada con eventos ficticios y respuestas calculadas a mano · en la consola de BigQuery, las 8 pruebas coincidieron con 0 B leídos</span><span class="en">142 tests passed, 0 failed · every query tested with fictional events and answers worked out by hand · in the BigQuery console, all 8 tests matched with 0 B read</span></td></tr>
+                    <td><span class="es">148 pruebas aprobadas, 0 fallidas · cada consulta, probada con eventos ficticios y respuestas calculadas a mano · en la consola de BigQuery, las 8 pruebas coincidieron con 0 B leídos</span><span class="en">148 tests passed, 0 failed · every query tested with fictional events and answers worked out by hand · in the BigQuery console, all 8 tests matched with 0 B read</span></td></tr>
                   <tr><th scope="row"><span class="es">Qué arreglamos</span><span class="en">What we fixed</span></th>
                     <td><span class="es">La consulta de productos ahora agrupa por el nombre limpio del producto. Se volvió a correr y su prueba da 3 de 3 filas</span><span class="en">The products query now groups by the clean product name. It was rerun and its test gives 3 of 3 rows</span></td></tr>
                   <tr><th scope="row"><span class="es">Lo que falta</span><span class="en">What is missing</span></th>
-                    <td><span class="es">La hoja de cálculo que lo alimentaría ya está hecha (5 pestañas, privada). El tablero de Data Studio todavía no. La tasa de compra por producto es un piso, no una medida exacta. Y falta decidir si los resultados se pueden publicar: no encontré la licencia de la muestra.</span><span class="en">The spreadsheet that would feed it is already built (5 tabs, private). The Data Studio dashboard isn't yet. The purchase rate per product is a floor, not an exact measure. And I still need to decide whether the results can be published: I didn't find the sample's license.</span></td></tr>
+                    <td><span class="es">La hoja de cálculo que lo alimentaría ya está hecha (6 pestañas, privada). El tablero de Data Studio todavía no. La tasa de compra por producto es un piso, no una medida exacta. No encontré la licencia de la muestra: por eso el repositorio trae solo totales y resúmenes, con el crédito a Google.</span><span class="en">The spreadsheet that would feed it is already built (6 tabs, private). The Data Studio dashboard isn't yet. The purchase rate per product is a floor, not an exact measure. I didn't find the sample's license, so the repository only has totals and summaries, with credit to Google.</span></td></tr>
                 </tbody>
               </table>
               <p class="ur-actions">
@@ -1062,7 +1062,7 @@
     <div>
       <p class="eyebrow"><span class="es">Quién soy</span><span class="en">About me</span></p>
       <h2 id="sobre-titulo"><span class="es">Entiendo el proceso porque vengo del negocio</span><span class="en">I understand the process because I come from the business side</span></h2>
-      <p><span class="es">Soy profesional en Negocios Internacionales de la Universidad Santo Tomás (grado en trámite) y vivo en Bogotá. Hice la práctica en el área de compras de Smart Training Society. Ahí automaticé el seguimiento de proveedores y contratos, y ese trabajo terminó siendo mi trabajo de grado, que sustenté ante jurados.</span><span class="en">I hold a degree in International Business from Universidad Santo Tomás (diploma pending) and live in Bogotá. I interned in the procurement team at Smart Training Society. There I automated supplier and contract tracking, and that work ended up being my degree project, which I defended before a panel.</span></p>
+      <p><span class="es">Soy profesional en Negocios Internacionales de la Universidad Santo Tomás (grado en trámite) y vivo en Bogotá. Hice la práctica en un área de compras. Ahí automaticé el seguimiento de proveedores y contratos, y ese trabajo terminó siendo mi trabajo de grado, que sustenté ante jurados.</span><span class="en">I hold a degree in International Business from Universidad Santo Tomás (diploma pending) and live in Bogotá. I interned in a procurement team. There I automated supplier and contract tracking, and that work ended up being my degree project, which I defended before a panel.</span></p>
       <p><span class="es">También colaboro con FoxyMaker3D, un taller de impresión 3D. Ahí pruebo con un negocio de verdad todo lo que aprendo de agentes de IA, diseño y video.</span><span class="en">I also collaborate with FoxyMaker3D, a 3D printing shop. That's where I test everything I learn about AI agents, design and video on a real business.</span></p>
       <p><span class="es">Estoy buscando trabajo remoto o híbrido en Bogotá, en análisis de datos, automatización de procesos, operaciones con IA o contenido con IA.</span><span class="en">I'm looking for a remote or hybrid job in Bogotá, in data analysis, process automation, AI operations or AI content.</span></p>
     </div>
