@@ -161,11 +161,12 @@ body[data-rol="ia"] #fit-ia,
 body[data-rol="contenido"] #fit-contenido { display: block; }
 .lens__share { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 16px; }
 
-/* El orden de los bloques cambia según el rol elegido */
+/* El orden de los bloques según el rol lo cambia js/main.js moviendo las tarjetas (no con «order»),
+   para que el teclado y el lector de pantalla sigan el mismo orden que se ve */
 .flow, .cases { display: flex; flex-direction: column; }
-body[data-rol="ia"] .case--foxy,
-body[data-rol="contenido"] .case--foxy,
-body[data-rol="contenido"] #contenido { order: -1; }
+.first { display: flex; flex-direction: column; gap: 24px; }
+.first[hidden] { display: none; }
+.first .ur__title { margin-bottom: 0; }
 
 /* ---------- Secciones ---------- */
 .block { padding: 56px 0; }
@@ -432,9 +433,7 @@ body[data-rol="contenido"] #contenido { order: -1; }
 .ur-ln { fill: none; stroke: var(--faint); stroke-width: 1.5; }
 .ur-ar { fill: var(--faint); }
 
-/* Operaciones con IA (dic 2026): usa las mismas piezas ur-*; sube al inicio de los casos con los roles de IA y contenido */
-body[data-rol="ia"] #operaciones-ia,
-body[data-rol="contenido"] #operaciones-ia { order: -1; }
+/* Operaciones con IA (dic 2026): usa las mismas piezas ur-* */
 @media print {
   .ur-card { grid-template-columns: 1fr !important; break-inside: avoid; }
   .ur-card__visual { display: none; }
@@ -443,7 +442,3 @@ body[data-rol="contenido"] #operaciones-ia { order: -1; }
 /* Más análisis de datos (dic 2026): Olist y Vuelos usan la tarjeta .case dentro de un bloque .ur, con el crédito de los datos bajo la imagen */
 .case__fig { margin: 0; }
 .case__credit { font-size: 12px; line-height: 1.45; color: var(--faint); padding-top: 6px; }
-/* Con el rol de datos, los casos suben antes de la demo y el análisis de datos va primero */
-body[data-rol="datos"] #casos,
-body[data-rol="datos"] .case--comercio,
-body[data-rol="datos"] #mas-datos { order: -1; }

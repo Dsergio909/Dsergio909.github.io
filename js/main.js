@@ -70,9 +70,48 @@
   }
 
   /* ---------------- Vista por rol ---------------- */
+  /* Tarjetas que van primero en cada rol, en orden. Las demás se quedan en su sitio, más abajo. */
+  var PRIMERO = {
+    datos: ['caso-comercio', 'caso-olist', 'ur-envios', 'pp-ga4', 'caso-vuelos'],
+    automatizacion: ['caso-radar', 'ur-envios', 'pp-admision', 'pp-conciliacion', 'ur-validador'],
+    ia: ['pp-admision', 'caso-radar', 'caso-comercio', 'ojo', 'ops-video'],
+    contenido: ['caso-foxy', 'ops-video']
+  };
+  /* Orden de las tres secciones grandes, si el rol lo cambia */
+  var SECCIONES = {
+    datos: ['casos', 'pruebalo', 'contenido'],
+    contenido: ['contenido', 'pruebalo', 'casos']
+  };
+  var sitios = {}; // id de la tarjeta -> marca que queda en su lugar original
+
+  /* Se mueven los nodos en vez de usar «order» de CSS: así el tabulador y el lector de pantalla siguen lo que se ve. */
+  function ordenar() {
+    var primero = $('#primero');
+    Object.keys(PRIMERO).forEach(function (rol) {
+      PRIMERO[rol].forEach(function (id) {
+        var card = document.getElementById(id);
+        if (!sitios[id]) sitios[id] = card.parentNode.insertBefore(document.createComment(id), card);
+        else sitios[id].parentNode.insertBefore(card, sitios[id].nextSibling);
+      });
+    });
+    var ids = PRIMERO[state.rol] || [];
+    ids.forEach(function (id) { primero.appendChild(document.getElementById(id)); });
+    primero.hidden = !ids.length;
+    // Un grupo que se quedó sin tarjetas no se muestra
+    $all('.cases > .ur').forEach(function (g) { g.hidden = !g.querySelector('.case, .ur-card'); });
+    $('#tambien').hidden = ids.indexOf('ojo') >= 0;
+
+    var flow = $('.flow');
+    (SECCIONES[state.rol] || ['pruebalo', 'casos', 'contenido']).forEach(function (id, i) {
+      var sec = document.getElementById(id);
+      if (flow.children[i] !== sec) flow.insertBefore(sec, flow.children[i]);
+    });
+  }
+
   function setRol(rol, fromUser) {
     state.rol = ROLES.indexOf(rol) >= 0 ? rol : 'todos';
     body.setAttribute('data-rol', state.rol);
+    ordenar();
     $all('.chip').forEach(function (c) {
       c.setAttribute('aria-pressed', String(c.getAttribute('data-rol') === state.rol));
     });
@@ -230,6 +269,9 @@
       ((navigator.language || 'es').toLowerCase().indexOf('es') === 0 ? 'es' : 'en');
     setRol(params.get('rol') || 'todos', false);
     setLang(lang, false);
+    // Si el enlace trae #ancla, se vuelve a buscar: la tarjeta pudo cambiar de sitio
+    var ancla = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+    if (ancla) ancla.scrollIntoView();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
