@@ -173,6 +173,31 @@
     unmatched: ['· SIN COINCIDENCIA: SE IGNORA', '· NO MATCH: IGNORED']
   };
 
+  /* Motivos que muestran la alerta roja debajo del resultado */
+  var ALERTS = {
+    'unverified-sender': [
+      'alguien podría estar haciéndose pasar por el proveedor. Si Gmail no pudo verificar quién mandó el correo, el sistema nunca lo confirma.',
+      "someone may be pretending to be the supplier. If Gmail couldn't verify who sent the email, the system never confirms it."
+    ],
+    'bank-change': [
+      'el correo pide cambiar los datos bancarios. Eso nunca se acepta por correo, aunque Gmail verifique al remitente: a un proveedor también le pueden robar la cuenta. Una persona llama al número que ya estaba registrado y confirma.',
+      "the email asks to change the bank details. That is never accepted by email, even if Gmail verifies the sender: a supplier's account can be stolen too. A person calls the number already on file and confirms."
+    ],
+    'lookalike-domain': [
+      'el dominio se parece al de un proveedor, pero no es el mismo. Alguien podría estar haciéndose pasar por él.',
+      "the domain looks like a supplier's, but it isn't the same. Someone may be pretending to be them."
+    ]
+  };
+
+  /* Un cambio de cuenta también alerta cuando el correo se va a revisión por otro motivo */
+  function alertsFor(r) {
+    var codes = [];
+    if (r.decision !== 'review') return codes;
+    if (r.reason && ALERTS[r.reason.code]) codes.push(r.reason.code);
+    if (r.bankChange && codes.indexOf('bank-change') < 0) codes.push('bank-change');
+    return codes;
+  }
+
   var fields = {};
 
   function supplierName(id) {
@@ -225,7 +250,12 @@
     }
     $('#r-supplier').textContent = who;
     $('#r-why').textContent = capitalize(window.Messages.explain(r, state.lang)) + '.';
-    $('#r-alert').hidden = !(r.reason && r.reason.code === 'unverified-sender');
+    var alerts = alertsFor(r);
+    $('#r-alert').textContent = t('Alerta: ', 'Alert: ') + alerts.map(function (code, i) {
+      var text = t(ALERTS[code][0], ALERTS[code][1]);
+      return i ? capitalize(text) : text;
+    }).join(' ');
+    $('#r-alert').hidden = !alerts.length;
   }
 
   function renderSupplierList() {

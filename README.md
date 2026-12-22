@@ -12,7 +12,7 @@ Sitio estático en español e inglés con cinco casos (Comercio exterior de Colo
   - `https://dsergio909.github.io/?rol=ia`
   - `https://dsergio909.github.io/?rol=contenido`
   - Agrega `&lang=en` para abrirla en inglés, por ejemplo `?rol=ia&lang=en`.
-- **Demo en vivo con código real.** La sección «Pruébalo» corre el clasificador de [Supplier Radar](https://github.com/Dsergio909/supplier-radar) (el mismo archivo que corre en Google Apps Script). Incluye el caso de fraude por cambio de cuenta bancaria.
+- **Demo en vivo con código real.** La sección «Pruébalo» corre el clasificador de [Supplier Radar](https://github.com/Dsergio909/supplier-radar) (el mismo archivo que corre en Google Apps Script). Incluye el caso de fraude por cambio de cuenta bancaria: aunque Gmail verifique al remitente, el sistema lo manda a revisión.
 - **Cada cifra tiene fuente** y cada caso dice qué falta. Nada inventado.
 
 ## Técnica
@@ -64,5 +64,5 @@ Si preguntan por qué el sitio tiene «vistas por rol»: postulo a roles distint
 ## Créditos
 
 - Fuentes: IBM Plex Sans, IBM Plex Mono e Inter Tight (SIL Open Font License 1.1, ver `fonts/OFL-IBM-Plex.txt` y `fonts/OFL-Inter-Tight.txt`).
-- Clasificador: [Supplier Radar](https://github.com/Dsergio909/supplier-radar), licencia MIT (copia al día del 3-nov-2026).
+- Clasificador: [Supplier Radar](https://github.com/Dsergio909/supplier-radar), licencia MIT (copia al día del 22-dic-2026).
 - Hecho con Claude Code.
