@@ -36,6 +36,7 @@ js/main.js          idioma, vista por rol, copiar enlace y la demo
 js/classifier.js    clasificador de Supplier Radar (copiado tal cual, licencia MIT)
 js/messages.js      explicaciones del clasificador en español e inglés (Supplier Radar, MIT)
 img/                capturas de las demos, favicon e imagen para compartir (og.png)
+cv/                 hoja de vida en PDF, en español e inglés, sin teléfono ni dirección
 media/reels/        3 reels en bucle (mp4), sus portadas (jpg) y reels.json con enlaces y cifras de TikTok
 ```
 
