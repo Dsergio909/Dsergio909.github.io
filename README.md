@@ -2,7 +2,9 @@
 
 **[dsergio909.github.io](https://dsergio909.github.io/)** · Análisis de datos, automatización de procesos, operaciones con IA y contenido con IA. Bogotá, Colombia.
 
-Sitio estático en español e inglés con cinco casos (Comercio exterior de Colombia, Supplier Radar, Supplier Scout, Mesa de Cotejo y FoxyMaker3D), cada uno con problema, qué hice, lo que decidí y por qué, resultados con fuente y lo que aún falta. Justo después de Comercio exterior, el bloque «Más análisis de datos» trae dos análisis más con el mismo formato: [Olist](https://github.com/Dsergio909/olist-logistica-sql) (dónde se demoran las entregas) y [vuelos en Colombia](https://github.com/Dsergio909/vuelos-colombia). El bloque «Más proyectos de datos y automatización» suma tres proyectos propios con datos públicos o inventados: [cuadre de GA4 en BigQuery](https://github.com/Dsergio909/ga4-cuadre-embudo-bigquery), [conciliación de recaudos con Power Automate](https://github.com/Dsergio909/pad-conciliacion-recaudos) y [embudo de admisión con CRM](https://github.com/Dsergio909/embudo-admision-crm). Además, tres proyectos independientes para usuarios reales, contados con datos inventados, y el flujo de videos de producto con IA que dirijo colaborando con FoxyMaker3D. Debajo, en «También hice», el [Ojo del mundo](https://github.com/Dsergio909/ojo-del-mundo): un servidor MCP para que Claude vea un mundo de Minecraft en 3D.
+Sitio estático en español e inglés. Primero van cinco proyectos con su tarjeta completa: [Comercio exterior de Colombia](https://github.com/Dsergio909/comercio-exterior-colombia), Solicitudes de envío, [Supplier Radar](https://github.com/Dsergio909/supplier-radar), [Olist](https://github.com/Dsergio909/olist-logistica-sql) y [Embudo de admisión con CRM](https://github.com/Dsergio909/embudo-admision-crm). Cada una trae el problema, qué hice, los resultados con fuente y lo que aún falta.
+
+Los demás van en una lista, uno por línea: qué resuelve, con qué herramientas y su enlace. Al abrir la línea sale la tarjeta completa. Ahí están Supplier Scout, Mesa de Cotejo, FoxyMaker3D, [vuelos en Colombia](https://github.com/Dsergio909/vuelos-colombia), [cuadre de GA4 en BigQuery](https://github.com/Dsergio909/ga4-cuadre-embudo-bigquery), [conciliación de recaudos con Power Automate](https://github.com/Dsergio909/pad-conciliacion-recaudos), dos proyectos independientes más para usuarios reales (contados con datos inventados), el flujo de videos de producto con IA y el [Ojo del mundo](https://github.com/Dsergio909/ojo-del-mundo).
 
 ## Lo que lo hace distinto
 
@@ -40,6 +42,7 @@ media/reels/        3 reels en bucle (mp4), sus portadas (jpg) y reels.json con 
 ## Cómo editarlo
 
 - **Cambiar un texto:** búscalo en `index.html` y cambia las dos versiones (`es` y `en`).
+- **Agregar un proyecto:** copia una línea `<div class="fila" data-de="...">` con su tarjeta `<article id="...">` adentro. Las que van completas y primero, por rol, están en `PRIMERO`, en `js/main.js`.
 - **Agregar o cambiar un reel:** pon el bucle (`-loop.mp4`, sin sonido) y su portada (`.jpg`) en `media/reels/` y copia una tarjeta `<article class="reel-card">` de la sección Contenido en `index.html`. La música queda solo en TikTok, porque su licencia no cubre la página.
 - **Verlo en el PC antes de publicar:** desde la carpeta del sitio, `python -m http.server 8090` y abre `http://localhost:8090`.
 

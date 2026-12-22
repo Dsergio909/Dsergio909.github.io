@@ -70,8 +70,9 @@
   }
 
   /* ---------------- Vista por rol ---------------- */
-  /* Tarjetas que van primero en cada rol, en orden. Las demás se quedan en su sitio, más abajo. */
+  /* Tarjetas que van completas y primero en cada rol, en orden. Las demás quedan en la lista, una por línea. */
   var PRIMERO = {
+    todos: ['caso-comercio', 'ur-envios', 'caso-radar', 'caso-olist', 'pp-admision'],
     datos: ['caso-comercio', 'caso-olist', 'ur-envios', 'pp-ga4', 'caso-vuelos'],
     automatizacion: ['caso-radar', 'ur-envios', 'pp-admision', 'pp-conciliacion', 'ur-validador'],
     ia: ['pp-admision', 'caso-radar', 'caso-comercio', 'ojo', 'ops-video'],
@@ -82,30 +83,40 @@
     datos: ['casos', 'pruebalo', 'contenido'],
     contenido: ['contenido', 'pruebalo', 'casos']
   };
-  var sitios = {}; // id de la tarjeta -> marca que queda en su lugar original
+
+  /* Pone el nodo en esa posición de su contenedor, solo si no está ya ahí */
+  function colocar(padre, nodo, pos) {
+    if (padre.children[pos] !== nodo) padre.insertBefore(nodo, padre.children[pos] || null);
+  }
 
   /* Se mueven los nodos en vez de usar «order» de CSS: así el tabulador y el lector de pantalla siguen lo que se ve. */
   function ordenar() {
-    var primero = $('#primero');
-    Object.keys(PRIMERO).forEach(function (rol) {
-      PRIMERO[rol].forEach(function (id) {
-        var card = document.getElementById(id);
-        if (!sitios[id]) sitios[id] = card.parentNode.insertBefore(document.createComment(id), card);
-        else sitios[id].parentNode.insertBefore(card, sitios[id].nextSibling);
-      });
+    var ids = PRIMERO[state.rol];
+    $all('.fila').forEach(function (fila) {
+      var id = fila.getAttribute('data-de');
+      fila.hidden = ids.indexOf(id) >= 0;
+      if (!fila.hidden) colocar(fila.querySelector('details'), document.getElementById(id), 1);
     });
-    var ids = PRIMERO[state.rol] || [];
-    ids.forEach(function (id) { primero.appendChild(document.getElementById(id)); });
-    primero.hidden = !ids.length;
-    // Un grupo que se quedó sin tarjetas no se muestra
-    $all('.cases > .ur').forEach(function (g) { g.hidden = !g.querySelector('.case, .ur-card'); });
+    // La posición 0 es el título del bloque, que solo sale con un rol elegido
+    ids.forEach(function (id, n) { colocar($('#primero'), document.getElementById(id), n + 1); });
+    $('#primero-titulo').hidden = state.rol === 'todos';
+    // Un grupo que se quedó sin filas no se muestra
+    $all('.cases > .ur').forEach(function (g) { g.hidden = !g.querySelector('.fila:not([hidden])'); });
     $('#tambien').hidden = ids.indexOf('ojo') >= 0;
 
     var flow = $('.flow');
-    (SECCIONES[state.rol] || ['pruebalo', 'casos', 'contenido']).forEach(function (id, i) {
-      var sec = document.getElementById(id);
-      if (flow.children[i] !== sec) flow.insertBefore(sec, flow.children[i]);
+    (SECCIONES[state.rol] || ['pruebalo', 'casos', 'contenido']).forEach(function (id, n) {
+      colocar(flow, document.getElementById(id), n);
     });
+  }
+
+  /* Los enlaces con # siguen sirviendo: si la tarjeta está cerrada en la lista, se abre */
+  function abrir(hash) {
+    var el = hash.length > 1 && document.getElementById(decodeURIComponent(hash.slice(1)));
+    var fila = el && el.closest('.fila details');
+    if (fila) fila.open = true;
+    // Un grupo escondido es porque sus tarjetas están arriba, completas
+    return el && !el.getClientRects().length ? $('#primero') : el;
   }
 
   function setRol(rol, fromUser) {
@@ -299,9 +310,16 @@
       ((navigator.language || 'es').toLowerCase().indexOf('es') === 0 ? 'es' : 'en');
     setRol(params.get('rol') || 'todos', false);
     setLang(lang, false);
-    // Si el enlace trae #ancla, se vuelve a buscar: la tarjeta pudo cambiar de sitio
-    var ancla = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+    // Si el enlace trae #ancla, se vuelve a buscar: la tarjeta pudo cambiar de sitio o estar cerrada
+    var ancla = abrir(location.hash);
     if (ancla) ancla.scrollIntoView();
+    window.addEventListener('hashchange', function () {
+      var el = abrir(location.hash);
+      if (el) el.scrollIntoView();
+    });
+    $all('a[href^="#"]').forEach(function (a) {
+      a.addEventListener('click', function () { abrir(a.getAttribute('href')); });
+    });
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

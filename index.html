@@ -104,7 +104,6 @@
 
     </div>
 
-
     <ul class="stats" aria-label="Cifras" data-en-aria-label="Key numbers">
       <li class="stat stat--pink">
         <strong>13/13</strong>
@@ -258,12 +257,9 @@
 
     <div class="cases">
 
-      <!-- Con un rol elegido, js/main.js trae aquí las tarjetas que van primero -->
-      <div class="first" id="primero" hidden>
-        <h3 class="ur__title"><span class="es">Lo más cercano a este rol</span><span class="en">Closest to this role</span></h3>
-      </div>
-
-      <!-- CASO 01 -->
+      <!-- Tarjetas completas. Con un rol elegido, js/main.js trae aquí las de ese rol -->
+      <div class="first" id="primero">
+        <h3 class="ur__title" id="primero-titulo" hidden><span class="es">Lo más cercano a este rol</span><span class="en">Closest to this role</span></h3>
       <article class="case case--comercio" id="caso-comercio" aria-labelledby="t-comercio">
         <div class="case__media">
           <a href="https://github.com/Dsergio909/comercio-exterior-colombia" rel="noopener" aria-label="Abrir el código de Comercio exterior de Colombia" data-en-aria-label="Open the Colombian foreign trade code"><img src="img/caso-comercio.webp" width="1200" height="630" loading="lazy" decoding="async" alt="Exportaciones de Colombia de enero a septiembre, en miles de millones de dólares FOB: de 29,9 en 2019 a 42,3 en 2026" data-en-alt="Colombia's exports from January to September, in billions of US dollars FOB: from 29.9 in 2019 to 42.3 in 2026"></a>
@@ -297,17 +293,90 @@
         </div>
       </article>
 
-      <!-- MÁS ANÁLISIS DE DATOS -->
-      <section class="ur" id="mas-datos" aria-labelledby="mas-datos-titulo">
-        <header class="ur__head">
-          <p class="eyebrow"><span class="es">Análisis de datos · Datos públicos</span><span class="en">Data analysis · Public data</span></p>
-          <h3 class="ur__title" id="mas-datos-titulo"><span class="es">Más análisis de datos</span><span class="en">More data analysis</span></h3>
-          <p class="ur__intro"><span class="es">Más análisis de punta a punta, con datos públicos. Las preguntas las definí yo. El código lo escribió Claude Code, y yo revisé cada cifra contra la fuente.</span><span class="en">More end-to-end analyses with public data. I defined the questions. Claude Code wrote the code, and I checked every number against the source.</span></p>
-        </header>
+          <article class="ur-card" id="ur-envios" aria-labelledby="t-ur-envios">
+            <div class="ur-card__text">
+              <ul class="ur-badges">
+                <li class="ur-badge ur-badge--main"><span class="es">Proyecto independiente · Usuario real</span><span class="en">Independent project · Real user</span></li>
+                <li class="ur-badge"><span class="es">Análisis de datos</span><span class="en">Data analysis</span></li>
+                <li class="ur-badge"><span class="es">Automatización de procesos</span><span class="en">Process automation</span></li>
+              </ul>
+              <h4 id="t-ur-envios"><span class="es">Sistema de solicitudes de envío</span><span class="en">Shipping request system</span></h4>
+              <p class="ur-card__sub">Microsoft Forms → Excel → Power BI</p>
+              <dl class="ur-lines">
+                <div><dt><span class="es">Problema</span><span class="en">Problem</span></dt>
+                  <dd><span class="es">Los pedidos de envío llegaban sueltos en distintos mensajes. Cada guía se armaba a mano, buscando ciudad, dirección, peso y tarifa uno por uno.</span><span class="en">Shipping requests arrived scattered across different messages. Every waybill was put together by hand, looking up city, address, weight and rate one by one.</span></dd></div>
+                <div><dt><span class="es">Qué dirigí</span><span class="en">What I directed</span></dt>
+                  <dd><span class="es">Cada solicitud entra por un formulario. El libro de Excel la parte en una fila por tienda, calcula zona, peso y tarifa, y deja lista la plantilla para la carga masiva. Power BI muestra 9 indicadores.</span><span class="en">Every request comes in through a form. The Excel workbook splits it into one row per store, works out zone, weight and rate, and leaves the bulk-upload template ready. Power BI shows 9 KPIs.</span></dd></div>
+                <div><dt><span class="es">Lo que atrapó la auditoría</span><span class="en">What the audit caught</span></dt>
+                  <dd><span class="es">En las pruebas con el formulario real, Forms metió una columna nueva en medio de las respuestas. Las fórmulas con letra fija se corrieron y mezclaron tienda, tipo y unidades.</span><span class="en">While testing with the real form, Forms inserted a new column in the middle of the responses. Formulas with fixed column letters shifted and mixed up store, type and units.</span></dd></div>
+              </dl>
+              <table class="ur-receipt">
+                <caption><span class="es">Recibo de auditoría</span><span class="en">Audit receipt</span></caption>
+                <tbody>
+                  <tr><th scope="row"><span class="es">Resultado medido</span><span class="en">Measured result</span></th>
+                    <td><span class="es">Entró en uso real el 23 de noviembre de 2026, después de 2 semanas de trabajo con la usuaria. Cada cambio se probó primero en una copia y después pasó al libro real</span><span class="en">Went into real use on November 23, 2026, after 2 weeks of work with the user. Every change was tested on a copy first and then moved to the real workbook</span></td></tr>
+                  <tr><th scope="row"><span class="es">Pruebas</span><span class="en">Tests</span></th>
+                    <td><span class="es">24 pruebas automáticas y una prueba con Excel real (COM) que mete una columna en medio y compara celda por celda: mismos valores, 0 errores</span><span class="en">24 automated tests plus a real Excel (COM) test that inserts a column in the middle and compares cell by cell: same values, 0 errors</span></td></tr>
+                  <tr><th scope="row"><span class="es">Qué arreglamos</span><span class="en">What we fixed</span></th>
+                    <td><span class="es">Cada campo se busca por el título de su columna (COINCIDIR e INDICE), no por la letra</span><span class="en">Every field is found by its column title (MATCH and INDEX), not by its letter</span></td></tr>
+                  <tr><th scope="row"><span class="es">Lo que falta</span><span class="en">What is missing</span></th>
+                    <td><span class="es">El ahorro de tiempo del tablero es un cálculo, no una medición. El Power BI de muestra todavía no está en el repositorio.</span><span class="en">The time saved on the dashboard is a calculation, not a measurement. The sample Power BI file is not in the repository yet.</span></td></tr>
+                </tbody>
+              </table>
+              <p class="ur-actions">
+                <a class="btn btn--small btn--primary" href="https://github.com/Dsergio909/solicitudes-envio-demo" rel="noopener"><span class="es">Repositorio público ↗</span><span class="en">Public repository ↗</span></a>
+                <span class="ur-note"><span class="es">Referencia disponible: pídemela por mensaje privado</span><span class="en">Reference available: ask me in a private message</span></span>
+              </p>
+            </div>
+            <figure class="ur-card__visual">
+              <div class="ur-frame ur-ba">
+                <div>
+                  <p class="ur-ba__label"><span class="es">Antes: registro a mano de cada envío</span><span class="en">Before: every shipment logged by hand</span></p>
+                  <a href="img/usuarios-envios-antes.webp" aria-label="Ver en grande la captura de antes" data-en-aria-label="View the before screenshot full size"><img src="img/usuarios-envios-antes.webp" width="857" height="336" loading="lazy" decoding="async" alt="Antes, con datos ficticios: histórico de envíos hechos a mano, con tienda, ciudad, zona, tipo de envío, unidades y peso" data-en-alt="Before, with fictional data: history of shipments handled by hand, with store, city, zone, shipment type, units and weight"></a>
+                </div>
+                <div>
+                  <p class="ur-ba__label ur-ba__label--after"><span class="es">Después: la plantilla de carga masiva sale sola</span><span class="en">After: the bulk-upload template fills itself</span></p>
+                  <a href="img/usuarios-envios-despues.webp" aria-label="Ver en grande la captura de después" data-en-aria-label="View the after screenshot full size"><img src="img/usuarios-envios-despues.webp" width="949" height="336" loading="lazy" decoding="async" alt="Después, con datos ficticios: hoja Gestión Masiva con dirección, ciudad, teléfono, tipo, unidades y peso ya calculados para cada tienda" data-en-alt="After, with fictional data: the bulk management sheet with address, city, phone, type, units and weight already worked out for each store"></a>
+                </div>
+              </div>
+              <figcaption><span class="es">Boceto público con datos 100&nbsp;% ficticios. No contiene empresas, marcas ni datos reales.</span><span class="en">Public mock-up with 100% fictional data. It contains no companies, brands or real data (screenshots in Spanish).</span></figcaption>
+            </figure>
+          </article>
 
-        <div class="ur__list">
+      <article class="case case--radar" id="caso-radar" aria-labelledby="t-radar">
+        <div class="case__media">
+          <a href="https://dsergio909.github.io/supplier-radar/" rel="noopener" aria-label="Abrir la demo de Supplier Radar" data-en-aria-label="Open the Supplier Radar demo"><img src="img/caso-radar.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Demo de Supplier Radar: un correo con tres adjuntos leídos por dentro; la cámara de comercio se llama «sep2026» pero se expidió hace 61 días, así que no cuenta" data-en-alt="Supplier Radar demo: an email with three attachments read by content; the Chamber of Commerce certificate is named «sep2026» but was issued 61 days ago, so it does not count"></a>
+        </div>
+        <div class="case__body">
+          <p class="eyebrow"><span class="es">Caso 02 · Compras · Práctica profesional</span><span class="en">Case 02 · Procurement · Internship</span></p>
+          <h3 id="t-radar">Supplier Radar</h3>
+          <p class="case__lede"><span class="es">En mi práctica de compras armé el seguimiento de proveedores y contratos. Aquí lo rehíce en público, con pruebas y datos ficticios.</span><span class="en">In my procurement internship I built the supplier and contract tracking. Here I rebuilt it in public, with tests and fictional data.</span></p>
+          <dl class="case__grid">
+            <div><dt><span class="es">Problema</span><span class="en">Problem</span></dt>
+              <dd><span class="es">Había que pedirle los documentos a cada proveedor uno por uno y después buscar las respuestas en Gmail. Y la columna de «estado», la que decía quién estaba al día, nadie la actualizaba.</span><span class="en">We had to ask each supplier for their documents one by one and then dig the replies out of Gmail. And the “status” column, the one that said who was up to date, nobody kept current.</span></dd></div>
+            <div><dt><span class="es">Qué hice</span><span class="en">What I built</span></dt>
+              <dd><span class="es">Nadie me lo pidió y no había presupuesto. Igual hice cuatro automatizaciones para el área: revisar los documentos de los proveedores, la matriz de contratos, la carga de facturas y la sincronización de carpetas. Supplier Radar rehace lo principal. Pide los documentos y lee las respuestas. Decide quién escribió y qué tan seguro está. Abre cada adjunto, aunque sea una foto del celular, para saber qué documento es y si sigue vigente. Y el tablero lo calcula solo con fechas.</span><span class="en">Nobody asked me to, and there was no budget. I still built four automations for the team: supplier document checks, the contract matrix, invoice upload and folder sync. Supplier Radar rebuilds the core. It requests the documents and reads the replies. It decides who wrote and how sure it is. It opens every attachment, even a phone photo, to tell which document it is and whether it is still valid. And it computes the dashboard from dates only.</span></dd></div>
+            <div class="case__decision"><dt><span class="es">Lo que decidí y por qué</span><span class="en">What I decided and why</span></dt>
+              <dd><span class="es">Pensé en usar una IA para leer los correos, pero mandar esos datos a otro servicio se salía de lo que cubría el consentimiento. Por eso armé un motor de reglas. Y lo hice estricto a propósito: si confirma por error, un proveedor queda «al día» sin estarlo. Si manda uno de más a revisión, a la persona le cuesta diez segundos.</span><span class="en">I thought about using an AI to read the emails, but sending that data to another service went beyond what the consent covered. So I built a rules engine. And I made it strict on purpose: if it confirms by mistake, a supplier shows as up to date when it isn't. If it sends one too many to review, it costs a person ten seconds.</span></dd></div>
+          </dl>
+          <ul class="results">
+            <li><b>4</b> <span class="es">automatizaciones entregadas con acta (agosto de 2026), base de mi trabajo de grado</span><span class="en">automations handed over with formal sign-off (August 2026), the basis of my degree project</span></li>
+            <li><b>159/201</b> <span class="es">fotos difíciles de documentos ficticios leídas bien (poca luz, WhatsApp, fax, arrugadas, con sello), y 0 aplicadas solas con un error</span><span class="en">hard photos of fictional documents read right (dim light, WhatsApp, fax, crumpled, stamped), and 0 applied on their own with a mistake</span></li>
+            <li><b>0</b> <span class="es">herramientas de pago: el reconocimiento de texto es el de Google Drive</span><span class="en">paid tools: text recognition is Google Drive's own</span></li>
+            <li><b>SPF/DMARC</b> <span class="es">si Gmail no verifica al remitente, nunca confirma: lo manda a revisión</span><span class="en">if Gmail cannot verify the sender, it never confirms: it goes to review</span></li>
+          </ul>
+          <p class="gap"><b><span class="es">Lo que falta:</span><span class="en">What is missing:</span></b> <span class="es">todavía no he probado el lector de Google Drive en un Gmail real. Y con poca luz o con fotos de WhatsApp en baja calidad, muchos documentos se quedan para que los revise una persona.</span><span class="en">I haven't tried Google Drive's reader on a real Gmail account yet. And with dim light or low-quality WhatsApp photos, many documents are left for a person to review.</span></p>
+          <ul class="tags" aria-label="Herramientas" data-en-aria-label="Tools">
+            <li>Google Apps Script</li><li>Sheets</li><li>Gmail</li><li>Drive</li><li>OCR</li><li>AppSheet</li><li>JavaScript</li><li>Node</li><li>GitHub Actions</li>
+          </ul>
+          <p class="links">
+            <a class="btn btn--small btn--primary" href="https://dsergio909.github.io/supplier-radar/" rel="noopener"><span class="es">Demo completa ↗</span><span class="en">Full demo ↗</span></a>
+            <a class="btn btn--small" href="https://github.com/Dsergio909/supplier-radar" rel="noopener"><span class="es">Código ↗</span><span class="en">Code ↗</span></a>
+            <a class="btn btn--small btn--ghost" href="#pruebalo"><span class="es">Probarlo aquí ↑</span><span class="en">Try it here ↑</span></a>
+          </p>
+        </div>
+      </article>
 
-          <!-- OLIST -->
           <article class="case case--olist" id="caso-olist" aria-labelledby="t-olist">
             <div class="case__media">
               <figure class="case__fig">
@@ -344,7 +413,230 @@
             </div>
           </article>
 
-          <!-- VUELOS -->
+          <article class="ur-card" id="pp-admision" aria-labelledby="t-pp-admision">
+            <div class="ur-card__text">
+              <ul class="ur-badges">
+                <li class="ur-badge ur-badge--main"><span class="es">Proyecto propio · Datos inventados</span><span class="en">Own project · Made-up data</span></li>
+                <li class="ur-badge"><span class="es">Automatización de procesos</span><span class="en">Process automation</span></li>
+                <li class="ur-badge ur-badge--state"><span class="es">En prueba</span><span class="en">Being tested</span></li>
+              </ul>
+              <h4 id="t-pp-admision"><span class="es">Embudo de admisión con CRM</span><span class="en">Admissions funnel with a CRM</span></h4>
+              <p class="ur-card__sub">n8n → HubSpot → Airtable</p>
+              <dl class="ur-lines">
+                <div><dt><span class="es">Problema</span><span class="en">Problem</span></dt>
+                  <dd><span class="es">Las solicitudes de un instituto inventado llegan por un formulario y alguien las copia a mano a un Excel. Cada quien escribe distinto, hay repetidas y nadie sabe a quién ya se llamó.</span><span class="en">Applications to a made-up institute arrive through a form and someone copies them by hand into Excel. Everyone types differently, there are duplicates and nobody knows who has already been called.</span></dd></div>
+                <div><dt><span class="es">Qué dirigí</span><span class="en">What I directed</span></dt>
+                  <dd><span class="es">La solicitud entra por un webhook de n8n y se valida. Queda en HubSpot como contacto y negocio, se copia a Airtable y a la persona le llega un correo. Lo que no puede entrar va a una cola de revisión con su motivo. Dos flujos diarios mandan recordatorios y calculan la conversión entre etapas.</span><span class="en">The application comes in through an n8n webhook and gets validated. It lands in HubSpot as a contact and a deal, it is copied to Airtable and the person gets an email. Whatever can't get in goes to a review queue with its reason. Two daily flows send reminders and work out the conversion between stages.</span></dd></div>
+                <div><dt><span class="es">Lo que atrapó la auditoría</span><span class="en">What the audit caught</span></dt>
+                  <dd><span class="es">Las solicitudes sin autorización de datos no quedaban en el historial de n8n. Pero buscando byte por byte en el archivo de su base, sus datos sí aparecían.</span><span class="en">Applications without data consent didn't stay in n8n's history. But searching byte by byte in its database file, their data did show up.</span></dd></div>
+              </dl>
+              <table class="ur-receipt">
+                <caption><span class="es">Recibo de auditoría</span><span class="en">Audit receipt</span></caption>
+                <tbody>
+                  <tr><th scope="row"><span class="es">Resultado medido</span><span class="en">Measured result</span></th>
+                    <td><span class="es">Contra un simulador de HubSpot y Airtable, 60 de 60 solicitudes terminaron donde debían: 38 entraron al CRM, 16 quedaron en revisión con su motivo y 6 duplicadas no crearon nada. Mandadas otra vez, no se duplicó nada en el CRM; las 3 solicitudes sin autorización sí vuelven a la cola de revisión (19 en vez de 16). También corrió contra cuentas reales de HubSpot y Airtable con 12 solicitudes inventadas: 7 entraron al CRM, 4 quedaron en revisión y 1 era repetida. El cuadre de 20 cifras dio 0 diferencias</span><span class="en">Against a HubSpot and Airtable simulator, 60 of 60 applications ended up where they should: 38 went into the CRM, 16 went to review with their reason and 6 duplicates created nothing. Sent again, nothing was duplicated in the CRM; the 3 applications without consent do go back into the review queue (19 instead of 16). It also ran against real HubSpot and Airtable accounts with 12 made-up applications: 7 went into the CRM, 4 went to review and 1 was a duplicate. The 20-figure reconciliation gave 0 differences</span></td></tr>
+                  <tr><th scope="row"><span class="es">Pruebas</span><span class="en">Tests</span></th>
+                    <td><span class="es">80 pruebas automáticas · con 8 fallos de las API metidos a propósito, no se perdió ninguna solicitud · 46 cifras del informe recalculadas aparte, 0 diferencias</span><span class="en">80 automated tests · with 8 API failures injected on purpose, no application was lost · 46 report figures recalculated separately, 0 differences</span></td></tr>
+                  <tr><th scope="row"><span class="es">Qué arreglamos</span><span class="en">What we fixed</span></th>
+                    <td><span class="es">Con n8n en marcha, restos de esas personas sí quedan en el archivo de la base. Al final, la prueba apaga n8n, compacta la base y vuelve a buscar: ya no queda ningún dato de esas personas. El primer piloto real falló: HubSpot no acepta correos .test y el simulador sí. Ahora salen como @example.com. Quien se retiraba seguía ocupando su cupo y, si volvía, nadie se enteraba: ahora el cupo queda libre y esa persona pasa a revisión. Eso se probó solo en el simulador</span><span class="en">While n8n runs, traces of those people do stay in the database file. At the end, the test shuts n8n down, compacts the database and searches again: no data from those people is left. The first real pilot failed: HubSpot doesn't accept .test emails and the simulator does. Now they go out as @example.com. People who withdrew kept taking up a seat and, if they came back, nobody noticed: now the seat is freed and that person goes to review. That was tested only on the simulator</span></td></tr>
+                  <tr><th scope="row"><span class="es">Lo que falta</span><span class="en">What is missing</span></th>
+                    <td><span class="es">Con cuentas reales no he probado el camino «sin cupo», qué pasa con quien se retira, un recordatorio de verdad (pide negocios con más de 3 días quietos), el cambio de etapa a mano ni las conversiones y medianas del reporte. El webhook no tiene protección contra spam. En un uso real habría que compactar la base con regularidad; la opción automática de n8n para hacerlo al arrancar no la probé.</span><span class="en">With real accounts I haven't tested the «no seats left» path, what happens when someone withdraws, a real reminder (it needs deals idle for more than 3 days), moving a stage by hand, or the report's conversions and medians. The webhook has no spam protection. In real use the database would need compacting regularly; n8n's automatic option to do it at startup I didn't test.</span></td></tr>
+                </tbody>
+              </table>
+              <p class="ur-actions">
+                <a class="btn btn--small" href="https://github.com/Dsergio909/embudo-admision-crm" rel="noopener"><span class="es">Código ↗</span><span class="en">Code ↗</span></a>
+                <span class="ur-note"><span class="es">El instituto, las personas, los correos y los celulares son inventados</span><span class="en">The institute, people, emails and phone numbers are made up</span></span>
+              </p>
+            </div>
+            <figure class="ur-card__visual">
+              <div class="ur-frame ur-ba">
+                <div>
+                  <p class="ur-ba__label"><span class="es">Antes: la hoja de Excel llevada a mano</span><span class="en">Before: the spreadsheet kept by hand</span></p>
+                  <a href="img/proyectos-admision-antes.webp" aria-label="Ver en grande la captura de antes" data-en-aria-label="View the before screenshot full size"><img src="img/proyectos-admision-antes.webp" width="976" height="336" loading="lazy" decoding="async" alt="Antes, con datos ficticios: hoja de inscritos llevada a mano, con nombres escritos de formas distintas, celulares en varios formatos, ciudades en minúscula y notas como «repetido??» y «ya pagó?»" data-en-alt="Before, with fictional data: a sign-up sheet kept by hand, with names written in different ways, phone numbers in several formats, lowercase cities and notes like «duplicate??» and «already paid?»"></a>
+                </div>
+                <div>
+                  <p class="ur-ba__label ur-ba__label--after"><span class="es">Después: el informe del embudo sale solo</span><span class="en">After: the funnel report builds itself</span></p>
+                  <a href="img/proyectos-admision-despues.webp" aria-label="Ver en grande la captura de después" data-en-aria-label="View the after screenshot full size"><img src="img/proyectos-admision-despues.webp" width="770" height="336" loading="lazy" decoding="async" alt="Después, con datos de la prueba contra el simulador: informe del embudo con los negocios por etapa, cuántos llegaron a cada una, la conversión desde la anterior y la mediana de días en la etapa" data-en-alt="After, with data from the simulator test: funnel report with deals per stage, how many reached each one, the conversion from the previous stage and the median days in the stage"></a>
+                </div>
+              </div>
+              <figcaption><span class="es">Capturas del repositorio con datos 100&nbsp;% inventados. El instituto no existe.</span><span class="en">Repository screenshots with 100% made-up data. The institute doesn't exist (screenshots in Spanish).</span></figcaption>
+            </figure>
+          </article>
+      </div>
+
+      <!-- Los demás, uno por línea. Cada fila se abre y muestra la tarjeta completa -->
+      <section class="ur" id="mas-proyectos" aria-labelledby="mas-titulo">
+        <header class="ur__head">
+          <h3 class="ur__title" id="mas-titulo"><span class="es">Más proyectos, uno por línea</span><span class="en">More projects, one per line</span></h3>
+          <p class="ur__intro"><span class="es">Abre el que te interese para ver la tarjeta completa: el problema, qué hice, los resultados y lo que falta.</span><span class="en">Open any of them to see the full card: the problem, what I did, the results and what is missing.</span></p>
+        </header>
+        <div class="filas">
+          <div class="fila" data-de="caso-comercio" hidden>
+            <details>
+              <summary><span class="fila__t"><span class="es">Comercio exterior de Colombia</span><span class="en">Colombia's foreign trade</span></span> <span class="fila__q"><span class="es">Qué exporta Colombia, a quién y desde dónde</span><span class="en">What Colombia exports, to whom and from where</span></span> <span class="fila__h">SQL · Power BI · n8n</span></summary>
+            </details>
+            <a class="fila__link" href="https://github.com/Dsergio909/comercio-exterior-colombia" rel="noopener"><span class="es">Código ↗</span><span class="en">Code ↗</span></a>
+          </div>
+          <div class="fila" data-de="caso-radar" hidden>
+            <details>
+              <summary><span class="fila__t">Supplier Radar</span> <span class="fila__q"><span class="es">Pide los documentos a los proveedores y revisa que sigan vigentes</span><span class="en">Asks suppliers for their documents and checks they are still valid</span></span> <span class="fila__h">Apps Script · Gmail · OCR</span></summary>
+            </details>
+            <a class="fila__link" href="https://dsergio909.github.io/supplier-radar/" rel="noopener"><span class="es">Demo ↗</span><span class="en">Demo ↗</span></a>
+          </div>
+          <div class="fila" data-de="caso-scout">
+            <details>
+              <summary><span class="fila__t">Supplier Scout</span> <span class="fila__q"><span class="es">Encuentra proveedores para llegar a tres cotizaciones</span><span class="en">Finds suppliers so you can get to three quotes</span></span> <span class="fila__h">JavaScript · SECOP II</span></summary>
+      <article class="case case--scout" id="caso-scout" aria-labelledby="t-scout">
+        <div class="case__media">
+          <a href="https://dsergio909.github.io/supplier-scout/" rel="noopener" aria-label="Abrir la demo de Supplier Scout" data-en-aria-label="Open the Supplier Scout demo"><img src="img/caso-scout.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Búsqueda real en Supplier Scout: dotación de aseo y papelería en Bogotá; proveedores nacionales de SECOP II que venden ambas cosas, con su alcance, contratos y un contrato de ejemplo (contactos difuminados)" data-en-alt="A real Supplier Scout search: cleaning and office supplies in Bogotá; national suppliers from SECOP II that sell both, with their reach, contracts and an example contract (contacts blurred)"></a>
+        </div>
+        <div class="case__body">
+          <p class="eyebrow"><span class="es">Caso 03 · Abastecimiento · Datos reales</span><span class="en">Case 03 · Sourcing · Real data</span></p>
+          <h3 id="t-scout">Supplier Scout</h3>
+          <p class="case__lede"><span class="es">Busca proveedores como lo hace compras: varias opciones para cada necesidad, no solo el negocio de la esquina.</span><span class="en">Finds suppliers the way purchasing does: several options for every need, not just the shop around the corner.</span></p>
+          <dl class="case__grid">
+            <div><dt><span class="es">Problema</span><span class="en">Problem</span></dt>
+              <dd><span class="es">Un mapa te dice quién está cerca. Pero en compras la pregunta es otra: ¿quién me surte y en qué condiciones? La papelería, el aseo o la dotación se le compran a distribuidores que despachan a todo el país y dan crédito, y esos no salen en ningún mapa. Además, hay que tener por lo menos tres cotizaciones.</span><span class="en">A map tells you who is nearby. But in purchasing the question is different: who can supply this, and on what terms? Stationery, cleaning supplies or uniforms are bought from distributors that ship nationwide and give credit, and those don't show up on any map. On top of that, you need at least three quotes.</span></dd></div>
+            <div><dt><span class="es">Qué hice</span><span class="en">What I built</span></dt>
+              <dd><span class="es">Una app web: escribes lo que necesitas en palabras normales («papelería», «recarga de extintores») y el lugar, y te muestra cuatro capas. Primero, los proveedores nacionales que ya le venden eso al Estado según SECOP II, empresas y personas naturales, con un contrato real de ejemplo y su contacto público. Segundo, mis proveedores con sus condiciones de pago. Tercero, negocios cercanos de OpenStreetMap con el tiempo en carro. Y cuarto, búsquedas listas en Google, LinkedIn y Facebook. Después arma la lista corta, los pedidos de cotización por WhatsApp o correo y el cuadro comparativo para Excel.</span><span class="en">A web app: you type what you need in plain words (“stationery”, “extinguisher refills”) and the place, and it shows you four layers. First, national suppliers that already sell that to the state according to SECOP II, companies and individuals, with a real example contract and their public contact. Second, my own suppliers with their payment terms. Third, nearby businesses from OpenStreetMap with driving time. And fourth, ready-made searches on Google, LinkedIn and Facebook. Then it builds the shortlist, the quote requests by WhatsApp or email and the comparison table for Excel.</span></dd></div>
+            <div class="case__decision"><dt><span class="es">Lo que decidí y por qué</span><span class="en">What I decided and why</span></dt>
+              <dd><span class="es">Preferí datos abiertos que se puedan comprobar antes que meter más funciones. Por eso uso SECOP II y OpenStreetMap, y no copio datos de Google, que no lo permite. También decidí incluir a las personas naturales, porque muchas veces son más baratas. Pero las protejo: su cédula nunca se muestra ni se guarda, y los contratos de «apoyo a la gestión» quedan por fuera.</span><span class="en">I chose open data that can be checked over adding more features. That's why I use SECOP II and OpenStreetMap, and I don't copy Google's data, which isn't allowed. I also decided to include individuals, because they are often cheaper. But I protect them: their ID number is never shown or saved, and quasi-staff contracts are left out.</span></dd></div>
+          </dl>
+          <ul class="results">
+            <li><b>58/58</b> <span class="es">proveedores nacionales comprobados por NIT en SECOP II, en 12 búsquedas reales</span><span class="en">national suppliers verified by tax ID in SECOP II, across 12 real searches</span></li>
+            <li><b>0</b> <span class="es">contratos de personal de apoyo y 0 cédulas en pantalla en la prueba en vivo</span><span class="en">quasi-staff contracts and 0 ID numbers on screen in the live check</span></li>
+            <li><b>3-9 s</b> <span class="es">por búsqueda, en computador y en celular</span><span class="en">per search, on desktop and on a phone</span></li>
+            <li><b>204</b> <span class="es">pruebas automáticas en integración continua</span><span class="en">automated tests in CI</span></li>
+          </ul>
+          <p class="gap"><b><span class="es">Lo que falta:</span><span class="en">What is missing:</span></b> <span class="es">la capa nacional solo sirve para Colombia. Y SECOP muestra a quién le vende al Estado, no todo el mercado. El mapa abierto no encontró nada en 6 de 12 búsquedas; por eso es solo una de las cuatro capas.</span><span class="en">the national layer only works for Colombia. And SECOP shows who sells to the state, not the whole market. The open map found nothing in 6 of 12 searches; that's why it is just one of the four layers.</span></p>
+          <ul class="tags" aria-label="Herramientas" data-en-aria-label="Tools">
+            <li>JavaScript</li><li>SECOP II</li><li>OpenStreetMap</li><li>OSRM</li><li>Playwright</li><li>GitHub Actions</li><li>Claude API</li>
+          </ul>
+          <p class="links">
+            <a class="btn btn--small btn--primary" href="https://dsergio909.github.io/supplier-scout/" rel="noopener"><span class="es">Demo ↗</span><span class="en">Demo ↗</span></a>
+            <a class="btn btn--small" href="https://github.com/Dsergio909/supplier-scout" rel="noopener"><span class="es">Código ↗</span><span class="en">Code ↗</span></a>
+          </p>
+        </div>
+      </article>
+            </details>
+            <a class="fila__link" href="https://dsergio909.github.io/supplier-scout/" rel="noopener"><span class="es">Demo ↗</span><span class="en">Demo ↗</span></a>
+          </div>
+          <div class="fila" data-de="caso-cotejo">
+            <details>
+              <summary><span class="fila__t">Mesa de Cotejo</span> <span class="fila__q"><span class="es">Reclamos por suplantación sin que se venza un plazo de ley</span><span class="en">Identity theft claims without missing a legal deadline</span></span> <span class="fila__h">JavaScript · Node</span></summary>
+      <article class="case case--cotejo" id="caso-cotejo" aria-labelledby="t-cotejo">
+        <div class="case__media">
+          <a href="https://dsergio909.github.io/mesa-de-cotejo/" rel="noopener" aria-label="Abrir la demo de la Mesa de Cotejo" data-en-aria-label="Open the Cotejo Desk demo"><img src="img/caso-cotejo.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Mesa de Cotejo: un reclamo en riesgo de silencio en el día hábil 14, con su reloj legal, la recomendación y el aviso de doble firma" data-en-alt="Cotejo Desk: a claim at risk of deemed approval on business day 14, with its legal clock, the recommendation and the two-signature notice"></a>
+        </div>
+        <div class="case__body">
+          <p class="eyebrow"><span class="es">Caso 04 · Crédito y fraude · Cumplimiento legal</span><span class="en">Case 04 · Credit and fraud · Legal compliance</span></p>
+          <h3 id="t-cotejo">Mesa de Cotejo</h3>
+          <p class="case__lede"><span class="es">Una mesa de trabajo para que una entidad de crédito atienda los reclamos por suplantación de identidad sin que se le venza ningún plazo de la Ley 2573 de 2026. Con datos ficticios.</span><span class="en">An operations desk for a lender to handle identity-theft claims without missing any deadline of Colombia’s Law 2573 of 2026. Fictitious data.</span></p>
+          <dl class="case__grid">
+            <div><dt><span class="es">Problema</span><span class="en">Problem</span></dt>
+              <dd><span class="es">Desde el 19 de noviembre de 2026, quien da crédito tiene que suspender el cobro de inmediato, cotejar los documentos en 10 días hábiles y responder en 15. Si no responde a tiempo, el reclamo se entiende resuelto a favor del cliente y la entidad se expone a sanción. Y no puede decidir sola que no hubo suplantación: eso lo decide un juez.</span><span class="en">Since November 19, 2026, lenders must suspend collections immediately, cross-check documents within 10 business days and respond within 15. A late response means the claim is deemed resolved in the customer’s favor and the lender faces sanctions. And the lender cannot rule on its own that there was no identity theft: only a judge can.</span></dd></div>
+            <div><dt><span class="es">Qué hice</span><span class="en">What I built</span></dt>
+              <dd><span class="es">Cada caso tiene un reloj legal que cuenta días hábiles con los festivos de Colombia. La evidencia suma puntos, y cada punto dice por qué. Si varios reclamos comparten dispositivo, teléfono, dirección o asesor, la mesa los une como una posible red de fraude. Las exoneraciones grandes necesitan dos firmas. Todo queda en una bitácora encadenada con SHA-256, y la mesa deja listos los borradores de las cartas al cliente. Cada paso real (aviso a centrales, cotejo, denuncias, DIAN) se registra con su fecha. Funciona en español, inglés y portugués.</span><span class="en">Every case has a legal clock that counts business days with Colombian holidays. Evidence adds up points, and every point says why. If several claims share a device, phone, address or sales advisor, the desk links them as a possible fraud network. Large write-offs need two signatures. Everything goes into a SHA-256 chained log, and the desk drafts the letters to the customer. Every real step (credit bureau notice, cross-check, criminal complaints, tax authority) is recorded with its date. It works in Spanish, English and Portuguese.</span></dd></div>
+            <div class="case__decision"><dt><span class="es">Lo que decidí y por qué</span><span class="en">What I decided and why</span></dt>
+              <dd><span class="es">Las fechas legales las calcula el código con reglas fijas, nunca la IA. Y no hay botón de «rechazar», porque la ley no lo permite. La IA resume y explica; cada decisión la aprueba una persona.</span><span class="en">Legal dates are worked out by code with fixed rules, never by AI. And there is no “reject” button, because the law doesn't allow it. AI summarizes and explains; a person approves every decision.</span></dd></div>
+          </dl>
+          <ul class="results">
+            <li><b>113</b> <span class="es">pruebas automáticas; 37 son casos reales comparados con un calendario de festivos escrito a mano, aparte del de la app</span><span class="en">automated tests; 37 are real-world cases checked against a hand-written holiday calendar, separate from the app’s own</span></li>
+            <li><b>24/24</b> <span class="es">fallas corregidas tras dos auditorías independientes, una con el texto oficial de la ley</span><span class="en">issues fixed after two independent audits, one against the official text of the law</span></li>
+            <li><b>12</b> <span class="es">obligaciones legales por caso, cada una con su artículo y su fecha límite</span><span class="en">legal obligations per case, each with its article and deadline</span></li>
+            <li><b>0</b> <span class="es">fallas de accesibilidad WCAG 2.2 AA (axe-core) en 3 idiomas</span><span class="en">WCAG 2.2 AA accessibility violations (axe-core) in 3 languages</span></li>
+          </ul>
+          <p class="gap"><b><span class="es">Lo que falta:</span><span class="en">What is missing:</span></b> <span class="es">es un prototipo que corre en el navegador. Para usarlo en una entidad de verdad le falta un servidor con base de datos compartida e inicio de sesión con roles. También, la conexión con las centrales de riesgo y la cobranza. Y dos puntos de la ley necesitan la opinión de un abogado.</span><span class="en">it is a prototype that runs in the browser. A real lender would also need a server with a shared database, role-based sign-in and connections to credit bureaus and collections. Two legal points need a lawyer’s opinion.</span></p>
+          <ul class="tags" aria-label="Herramientas" data-en-aria-label="Tools">
+            <li>JavaScript</li><li>Node</li><li>SHA-256</li><li>Union-find</li><li>axe-core</li><li>Claude</li><li>Gemini</li>
+          </ul>
+          <p class="links">
+            <a class="btn btn--small btn--primary" href="https://dsergio909.github.io/mesa-de-cotejo/" rel="noopener"><span class="es">Demo ↗</span><span class="en">Demo ↗</span></a>
+            <a class="btn btn--small" href="https://github.com/Dsergio909/mesa-de-cotejo" rel="noopener"><span class="es">Código ↗</span><span class="en">Code ↗</span></a>
+          </p>
+        </div>
+      </article>
+            </details>
+            <a class="fila__link" href="https://dsergio909.github.io/mesa-de-cotejo/" rel="noopener"><span class="es">Demo ↗</span><span class="en">Demo ↗</span></a>
+          </div>
+          <div class="fila" data-de="caso-foxy">
+            <details>
+              <summary><span class="fila__t">FoxyMaker3D</span> <span class="fila__q"><span class="es">Agentes de IA para el diseño y el marketing de un taller 3D</span><span class="en">AI agents for the design and marketing of a 3D shop</span></span> <span class="fila__h">Claude Code · MCP · Blender</span></summary>
+      <article class="case case--foxy" id="caso-foxy" aria-labelledby="t-foxy">
+        <div class="case__media case__media--diagram">
+          <svg viewBox="0 0 400 430" role="img" aria-labelledby="dg-t" class="diagram">
+            <title id="dg-t" data-en-text="Sergio directs and verifies; a knowledge base coordinates a 3D design agent, a marketing agent and a local dashboard">Sergio dirige y verifica; una base de conocimiento coordina a un agente de diseño 3D, uno de marketing y un panel local</title>
+            <g class="dg-lines">
+              <path d="M200 70 V110"/><path d="M200 188 V220 M70 220 H330 M70 220 V250 M200 220 V250 M330 220 V250"/>
+              <path class="dg-cross" d="M70 336 C70 386 200 386 200 336 M200 336 C200 386 330 386 330 336"/>
+            </g>
+            <g class="dg-node dg-node--pink"><rect x="100" y="10" width="200" height="60"/><text x="200" y="36" class="dg-h">SERGIO</text>
+              <text x="200" y="57" class="es">dirige y verifica</text><text x="200" y="57" class="en">directs and verifies</text></g>
+            <g class="dg-node dg-node--green"><rect x="80" y="110" width="240" height="78"/><text x="200" y="137" class="dg-h"><tspan class="es">CEREBRO</tspan><tspan class="en">BRAIN</tspan></text>
+              <text x="200" y="158" class="es">base de conocimiento</text><text x="200" y="158" class="en">knowledge base</text><text x="200" y="177" class="dg-s">Obsidian · Git</text></g>
+            <g class="dg-node dg-node--blue"><rect x="10" y="250" width="120" height="86"/><text x="70" y="278" class="dg-h"><tspan class="es">DISEÑO 3D</tspan><tspan class="en">3D DESIGN</tspan></text>
+              <text x="70" y="301" class="dg-s">Blender</text><text x="70" y="319" class="dg-s">Bambu Studio</text></g>
+            <g class="dg-node dg-node--amber"><rect x="140" y="250" width="120" height="86"/><text x="200" y="278" class="dg-h">MARKETING</text>
+              <text x="200" y="301" class="dg-s">ComfyUI · GIMP</text><text x="200" y="319" class="dg-s">DaVinci</text></g>
+            <g class="dg-node dg-node--violet"><rect x="270" y="250" width="120" height="86"/><text x="330" y="278" class="dg-h"><tspan class="es">PANEL</tspan><tspan class="en">DASHBOARD</tspan></text>
+              <text x="330" y="301" class="dg-s">FastAPI</text><text x="330" y="319" class="dg-s">SQLite · Ollama</text></g>
+            <text x="200" y="414" class="dg-s dg-tag es">avisos entre áreas</text><text x="200" y="414" class="dg-s dg-tag en">cross-area notices</text>
+          </svg>
+        </div>
+        <div class="case__body">
+          <p class="eyebrow"><span class="es">Caso 05 · Colaboración · Agentes de IA</span><span class="en">Case 05 · Collaboration · AI agents</span></p>
+          <h3 id="t-foxy">FoxyMaker3D</h3>
+          <p class="case__lede"><span class="es">Un taller de impresión 3D con el que colaboro. El diseño, la producción y el marketing los hacen agentes de IA; yo los dirijo y reviso lo que entregan.</span><span class="en">A 3D printing shop I collaborate with. Design, production and marketing are done by AI agents; I direct them and check what they deliver.</span></p>
+          <dl class="case__grid">
+            <div><dt><span class="es">Problema</span><span class="en">Problem</span></dt>
+              <dd><span class="es">Hay que pasar de una idea a un producto que se pueda imprimir, y de ahí a las piezas de venta. Y todo sin perder calidad, sin que cada área diga una cosa distinta y sin pagar herramientas.</span><span class="en">The work goes from an idea to a product that can be printed, and from there to sales content, without losing quality, without each area saying something different and without paying for tools.</span></dd></div>
+            <div><dt><span class="es">Qué hice</span><span class="en">What I built</span></dt>
+              <dd><span class="es">Con Claude Code armé agentes de diseño 3D y de marketing. Se conectan a Blender, Bambu Studio, DaVinci Resolve, GIMP e Inkscape, y todos leen las mismas notas en Obsidian, donde un área le deja avisos a la otra. También hice un panel que corre en mi computador (FastAPI, SQLite y HTMX). Ahí los precios y las medidas salen solo del inventario, y tiene un radar de tendencias y un redactor con IA local (Ollama). El método de costos lo publiqué como plantilla con datos inventados: cuánto cuesta de verdad cada pieza, a qué precio venderla y una cotización en n8n que cuenta cuántas placas ocupa el pedido y que yo apruebo antes de que salga.</span><span class="en">With Claude Code I set up 3D design and marketing agents. They connect to Blender, Bambu Studio, DaVinci Resolve, GIMP and Inkscape, and they all read the same notes in Obsidian, where one area leaves notices for the other. I also built a dashboard that runs on my computer (FastAPI, SQLite and HTMX). Prices and sizes there come only from the inventory, and it has a trend radar and a local-AI copywriter (Ollama). I published the costing method as a template with made-up data: what each piece really costs, what to charge for it, and an n8n quote that counts how many plates the order takes and that I approve before it goes out.</span></dd></div>
+            <div class="case__decision"><dt><span class="es">Lo que decidí y por qué</span><span class="en">What I decided and why</span></dt>
+              <dd><span class="es">Nada está «listo» hasta que lo veo y lo compruebo. Antes de imprimir, cada diseño pasa por scripts que rebanan el modelo y revisan partes en el aire, grosores y encajes. Y antes de agrandar algo, lo acoto: una auditoría con 189 agentes al tiempo dejó 165 sin terminar; con 9 agentes bien acotados, terminaron los 9.</span><span class="en">Nothing is “done” until I have seen it and checked it. Before printing, every design goes through scripts that slice the model and check floating parts, wall thickness and fits. And before going bigger, I narrow the scope: an audit with 189 agents at once left 165 unfinished; with 9 well-scoped agents, all 9 finished.</span></dd></div>
+          </dl>
+          <ul class="results">
+            <li><b><span class="es">3.213</span><span class="en">3,213</span></b> <span class="es">líneas de notas migradas y verificadas una a una: 0 perdidas, 0 enlaces rotos</span><span class="en">lines of notes migrated and checked one by one: 0 lost, 0 broken links</span></li>
+            <li><b><span class="es">53k a 31k</span><span class="en">53k to 31k</span></b> <span class="es">tokens de contexto inicial de un agente (aproximado), tras reorganizar sus notas</span><span class="en">tokens of starting context for an agent (approximate), after reorganising its notes</span></li>
+            <li><b>46</b> <span class="es">pruebas automáticas en el panel; su radar leyó 285 videos de 14 cuentas</span><span class="en">automated tests in the dashboard; its radar read 285 videos from 14 accounts</span></li>
+            <li><b>24</b> <span class="es">diseños de temporada rebanados con tiempo y gramos reales del rebanador</span><span class="en">seasonal designs sliced with real print time and grams from the slicer</span></li>
+          </ul>
+          <p class="gap"><b><span class="es">Lo que falta:</span><span class="en">What is missing:</span></b> <span class="es">el código del panel es privado porque tiene datos del taller con el que colaboro. Y los 24 faroles de temporada todavía no tienen la prueba física de calor.</span><span class="en">the dashboard code is private because it holds data from the shop I collaborate with. And the 24 seasonal lanterns still haven't had their physical heat test.</span></p>
+          <ul class="tags" aria-label="Herramientas" data-en-aria-label="Tools">
+            <li>Claude Code</li><li>MCP</li><li>Python</li><li>Blender</li><li>Bambu Studio CLI</li><li>Obsidian</li><li>FastAPI</li><li>SQLite</li><li>Ollama</li><li>Power BI</li><li>n8n</li>
+          </ul>
+          <p class="links">
+            <a class="btn btn--small" href="https://github.com/Dsergio909/taller3d-costos" rel="noopener"><span class="es">Plantilla de costos ↗</span><span class="en">Costing template ↗</span></a>
+            <a class="btn btn--small btn--ghost" href="#contenido"><span class="es">Ver el contenido que produce ↓</span><span class="en">See the content it produces ↓</span></a>
+          </p>
+        </div>
+      </article>
+            </details>
+            <a class="fila__link" href="https://github.com/Dsergio909/taller3d-costos" rel="noopener"><span class="es">Plantilla ↗</span><span class="en">Template ↗</span></a>
+          </div>
+        </div>
+      </section>
+
+      <!-- MÁS ANÁLISIS DE DATOS -->
+      <section class="ur" id="mas-datos" aria-labelledby="mas-datos-titulo">
+        <header class="ur__head">
+          <p class="eyebrow"><span class="es">Análisis de datos · Datos públicos</span><span class="en">Data analysis · Public data</span></p>
+          <h3 class="ur__title" id="mas-datos-titulo"><span class="es">Más análisis de datos</span><span class="en">More data analysis</span></h3>
+          <p class="ur__intro"><span class="es">Más análisis de punta a punta, con datos públicos. Las preguntas las definí yo. El código lo escribió Claude Code, y yo revisé cada cifra contra la fuente.</span><span class="en">More end-to-end analyses with public data. I defined the questions. Claude Code wrote the code, and I checked every number against the source.</span></p>
+        </header>
+
+        <div class="filas">
+
+          <div class="fila" data-de="caso-olist" hidden>
+            <details>
+              <summary><span class="fila__t">Olist</span> <span class="fila__q"><span class="es">Dónde se demoran las entregas de una tienda en línea</span><span class="en">Where an online store loses time on deliveries</span></span> <span class="fila__h">SQL · Power BI</span></summary>
+            </details>
+            <a class="fila__link" href="https://github.com/Dsergio909/olist-logistica-sql" rel="noopener"><span class="es">Código ↗</span><span class="en">Code ↗</span></a>
+          </div>
+
+          <div class="fila" data-de="caso-vuelos">
+            <details>
+              <summary><span class="fila__t"><span class="es">Vuelos en Colombia</span><span class="en">Flights in Colombia</span></span> <span class="fila__q"><span class="es">Qué rutas, meses y aerolíneas mueven más gente y carga</span><span class="en">Which routes, months and airlines move the most people and cargo</span></span> <span class="fila__h">SQL · Power BI</span></summary>
           <article class="case case--vuelos" id="caso-vuelos" aria-labelledby="t-vuelos">
             <div class="case__media">
               <figure class="case__fig">
@@ -380,6 +672,9 @@
               </p>
             </div>
           </article>
+            </details>
+            <a class="fila__link" href="https://github.com/Dsergio909/vuelos-colombia" rel="noopener"><span class="es">Código ↗</span><span class="en">Code ↗</span></a>
+          </div>
 
         </div>
       </section>
@@ -392,9 +687,11 @@
           <p class="ur__intro"><span class="es">Proyectos que armé por mi cuenta. El código lo escribió Claude (IA); yo definí el problema, dirigí y revisé cada cifra contra los resultados de las pruebas. Los datos son inventados, salvo la muestra pública de GA4 de Google. Cada tarjeta dice qué corrió de verdad y qué falta.</span><span class="en">Projects I built on my own. Claude (AI) wrote the code; I defined the problem, directed and checked every figure against the test results. The data is made up, except for Google's public GA4 sample. Each card says what actually ran and what is missing.</span></p>
         </header>
 
-        <div class="ur__list">
+        <div class="filas">
 
-          <!-- PROYECTO PROPIO 1: GA4 Y BIGQUERY -->
+          <div class="fila" data-de="pp-ga4">
+            <details>
+              <summary><span class="fila__t"><span class="es">Cuadre de ingresos en GA4</span><span class="en">GA4 revenue reconciliation</span></span> <span class="fila__q"><span class="es">Por qué dos ingresos del mismo trimestre no coinciden</span><span class="en">Why two revenue figures for the same quarter don't match</span></span> <span class="fila__h">BigQuery · Data Studio</span></summary>
           <article class="ur-card" id="pp-ga4" aria-labelledby="t-pp-ga4">
             <div class="ur-card__text">
               <ul class="ur-badges">
@@ -448,8 +745,13 @@
               <figcaption><span class="es">Diagrama del flujo. Datos públicos de Google; no contiene datos de personas.</span><span class="en">Flow diagram. Google public data; it contains no personal data.</span></figcaption>
             </figure>
           </article>
+            </details>
+            <a class="fila__link" href="https://github.com/Dsergio909/ga4-cuadre-embudo-bigquery" rel="noopener"><span class="es">Código ↗</span><span class="en">Code ↗</span></a>
+          </div>
 
-          <!-- PROYECTO PROPIO 2: CONCILIACIÓN CON POWER AUTOMATE -->
+          <div class="fila" data-de="pp-conciliacion">
+            <details>
+              <summary><span class="fila__t"><span class="es">Conciliación de recaudos</span><span class="en">Payment reconciliation</span></span> <span class="fila__q"><span class="es">Cruza los extractos de tres bancos con las facturas pendientes</span><span class="en">Matches statements from three banks with open invoices</span></span> <span class="fila__h">Power Automate · SQL · Excel</span></summary>
           <article class="ur-card" id="pp-conciliacion" aria-labelledby="t-pp-conciliacion">
             <div class="ur-card__text">
               <ul class="ur-badges">
@@ -503,95 +805,19 @@
               <figcaption><span class="es">Diagrama del flujo. No contiene empresas, marcas ni datos reales.</span><span class="en">Flow diagram. It contains no companies, brands or real data.</span></figcaption>
             </figure>
           </article>
+            </details>
+            <a class="fila__link" href="https://github.com/Dsergio909/pad-conciliacion-recaudos" rel="noopener"><span class="es">Código ↗</span><span class="en">Code ↗</span></a>
+          </div>
 
-          <!-- PROYECTO PROPIO 3: EMBUDO DE ADMISIÓN CON CRM -->
-          <article class="ur-card" id="pp-admision" aria-labelledby="t-pp-admision">
-            <div class="ur-card__text">
-              <ul class="ur-badges">
-                <li class="ur-badge ur-badge--main"><span class="es">Proyecto propio · Datos inventados</span><span class="en">Own project · Made-up data</span></li>
-                <li class="ur-badge"><span class="es">Automatización de procesos</span><span class="en">Process automation</span></li>
-                <li class="ur-badge ur-badge--state"><span class="es">En prueba</span><span class="en">Being tested</span></li>
-              </ul>
-              <h4 id="t-pp-admision"><span class="es">Embudo de admisión con CRM</span><span class="en">Admissions funnel with a CRM</span></h4>
-              <p class="ur-card__sub">n8n → HubSpot → Airtable</p>
-              <dl class="ur-lines">
-                <div><dt><span class="es">Problema</span><span class="en">Problem</span></dt>
-                  <dd><span class="es">Las solicitudes de un instituto inventado llegan por un formulario y alguien las copia a mano a un Excel. Cada quien escribe distinto, hay repetidas y nadie sabe a quién ya se llamó.</span><span class="en">Applications to a made-up institute arrive through a form and someone copies them by hand into Excel. Everyone types differently, there are duplicates and nobody knows who has already been called.</span></dd></div>
-                <div><dt><span class="es">Qué dirigí</span><span class="en">What I directed</span></dt>
-                  <dd><span class="es">La solicitud entra por un webhook de n8n y se valida. Queda en HubSpot como contacto y negocio, se copia a Airtable y a la persona le llega un correo. Lo que no puede entrar va a una cola de revisión con su motivo. Dos flujos diarios mandan recordatorios y calculan la conversión entre etapas.</span><span class="en">The application comes in through an n8n webhook and gets validated. It lands in HubSpot as a contact and a deal, it is copied to Airtable and the person gets an email. Whatever can't get in goes to a review queue with its reason. Two daily flows send reminders and work out the conversion between stages.</span></dd></div>
-                <div><dt><span class="es">Lo que atrapó la auditoría</span><span class="en">What the audit caught</span></dt>
-                  <dd><span class="es">Las solicitudes sin autorización de datos no quedaban en el historial de n8n. Pero buscando byte por byte en el archivo de su base, sus datos sí aparecían.</span><span class="en">Applications without data consent didn't stay in n8n's history. But searching byte by byte in its database file, their data did show up.</span></dd></div>
-              </dl>
-              <table class="ur-receipt">
-                <caption><span class="es">Recibo de auditoría</span><span class="en">Audit receipt</span></caption>
-                <tbody>
-                  <tr><th scope="row"><span class="es">Resultado medido</span><span class="en">Measured result</span></th>
-                    <td><span class="es">Contra un simulador de HubSpot y Airtable, 60 de 60 solicitudes terminaron donde debían: 38 entraron al CRM, 16 quedaron en revisión con su motivo y 6 duplicadas no crearon nada. Mandadas otra vez, no se duplicó nada en el CRM; las 3 solicitudes sin autorización sí vuelven a la cola de revisión (19 en vez de 16). También corrió contra cuentas reales de HubSpot y Airtable con 12 solicitudes inventadas: 7 entraron al CRM, 4 quedaron en revisión y 1 era repetida. El cuadre de 20 cifras dio 0 diferencias</span><span class="en">Against a HubSpot and Airtable simulator, 60 of 60 applications ended up where they should: 38 went into the CRM, 16 went to review with their reason and 6 duplicates created nothing. Sent again, nothing was duplicated in the CRM; the 3 applications without consent do go back into the review queue (19 instead of 16). It also ran against real HubSpot and Airtable accounts with 12 made-up applications: 7 went into the CRM, 4 went to review and 1 was a duplicate. The 20-figure reconciliation gave 0 differences</span></td></tr>
-                  <tr><th scope="row"><span class="es">Pruebas</span><span class="en">Tests</span></th>
-                    <td><span class="es">80 pruebas automáticas · con 8 fallos de las API metidos a propósito, no se perdió ninguna solicitud · 46 cifras del informe recalculadas aparte, 0 diferencias</span><span class="en">80 automated tests · with 8 API failures injected on purpose, no application was lost · 46 report figures recalculated separately, 0 differences</span></td></tr>
-                  <tr><th scope="row"><span class="es">Qué arreglamos</span><span class="en">What we fixed</span></th>
-                    <td><span class="es">Con n8n en marcha, restos de esas personas sí quedan en el archivo de la base. Al final, la prueba apaga n8n, compacta la base y vuelve a buscar: ya no queda ningún dato de esas personas. El primer piloto real falló: HubSpot no acepta correos .test y el simulador sí. Ahora salen como @example.com. Quien se retiraba seguía ocupando su cupo y, si volvía, nadie se enteraba: ahora el cupo queda libre y esa persona pasa a revisión. Eso se probó solo en el simulador</span><span class="en">While n8n runs, traces of those people do stay in the database file. At the end, the test shuts n8n down, compacts the database and searches again: no data from those people is left. The first real pilot failed: HubSpot doesn't accept .test emails and the simulator does. Now they go out as @example.com. People who withdrew kept taking up a seat and, if they came back, nobody noticed: now the seat is freed and that person goes to review. That was tested only on the simulator</span></td></tr>
-                  <tr><th scope="row"><span class="es">Lo que falta</span><span class="en">What is missing</span></th>
-                    <td><span class="es">Con cuentas reales no he probado el camino «sin cupo», qué pasa con quien se retira, un recordatorio de verdad (pide negocios con más de 3 días quietos), el cambio de etapa a mano ni las conversiones y medianas del reporte. El webhook no tiene protección contra spam. En un uso real habría que compactar la base con regularidad; la opción automática de n8n para hacerlo al arrancar no la probé.</span><span class="en">With real accounts I haven't tested the «no seats left» path, what happens when someone withdraws, a real reminder (it needs deals idle for more than 3 days), moving a stage by hand, or the report's conversions and medians. The webhook has no spam protection. In real use the database would need compacting regularly; n8n's automatic option to do it at startup I didn't test.</span></td></tr>
-                </tbody>
-              </table>
-              <p class="ur-actions">
-                <a class="btn btn--small" href="https://github.com/Dsergio909/embudo-admision-crm" rel="noopener"><span class="es">Código ↗</span><span class="en">Code ↗</span></a>
-                <span class="ur-note"><span class="es">El instituto, las personas, los correos y los celulares son inventados</span><span class="en">The institute, people, emails and phone numbers are made up</span></span>
-              </p>
-            </div>
-            <figure class="ur-card__visual">
-              <div class="ur-frame ur-ba">
-                <div>
-                  <p class="ur-ba__label"><span class="es">Antes: la hoja de Excel llevada a mano</span><span class="en">Before: the spreadsheet kept by hand</span></p>
-                  <a href="img/proyectos-admision-antes.webp" aria-label="Ver en grande la captura de antes" data-en-aria-label="View the before screenshot full size"><img src="img/proyectos-admision-antes.webp" width="976" height="336" loading="lazy" decoding="async" alt="Antes, con datos ficticios: hoja de inscritos llevada a mano, con nombres escritos de formas distintas, celulares en varios formatos, ciudades en minúscula y notas como «repetido??» y «ya pagó?»" data-en-alt="Before, with fictional data: a sign-up sheet kept by hand, with names written in different ways, phone numbers in several formats, lowercase cities and notes like «duplicate??» and «already paid?»"></a>
-                </div>
-                <div>
-                  <p class="ur-ba__label ur-ba__label--after"><span class="es">Después: el informe del embudo sale solo</span><span class="en">After: the funnel report builds itself</span></p>
-                  <a href="img/proyectos-admision-despues.webp" aria-label="Ver en grande la captura de después" data-en-aria-label="View the after screenshot full size"><img src="img/proyectos-admision-despues.webp" width="770" height="336" loading="lazy" decoding="async" alt="Después, con datos de la prueba contra el simulador: informe del embudo con los negocios por etapa, cuántos llegaron a cada una, la conversión desde la anterior y la mediana de días en la etapa" data-en-alt="After, with data from the simulator test: funnel report with deals per stage, how many reached each one, the conversion from the previous stage and the median days in the stage"></a>
-                </div>
-              </div>
-              <figcaption><span class="es">Capturas del repositorio con datos 100&nbsp;% inventados. El instituto no existe.</span><span class="en">Repository screenshots with 100% made-up data. The institute doesn't exist (screenshots in Spanish).</span></figcaption>
-            </figure>
-          </article>
+          <div class="fila" data-de="pp-admision" hidden>
+            <details>
+              <summary><span class="fila__t"><span class="es">Embudo de admisión con CRM</span><span class="en">Admissions funnel with a CRM</span></span> <span class="fila__q"><span class="es">Del formulario al CRM sin copiar a mano</span><span class="en">From the form to the CRM with no manual copying</span></span> <span class="fila__h">n8n · HubSpot · Airtable</span></summary>
+            </details>
+            <a class="fila__link" href="https://github.com/Dsergio909/embudo-admision-crm" rel="noopener"><span class="es">Código ↗</span><span class="en">Code ↗</span></a>
+          </div>
 
         </div>
       </section>
-
-      <!-- CASO 02 -->
-      <article class="case case--radar" id="caso-radar" aria-labelledby="t-radar">
-        <div class="case__media">
-          <a href="https://dsergio909.github.io/supplier-radar/" rel="noopener" aria-label="Abrir la demo de Supplier Radar" data-en-aria-label="Open the Supplier Radar demo"><img src="img/caso-radar.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Demo de Supplier Radar: un correo con tres adjuntos leídos por dentro; la cámara de comercio se llama «sep2026» pero se expidió hace 61 días, así que no cuenta" data-en-alt="Supplier Radar demo: an email with three attachments read by content; the Chamber of Commerce certificate is named «sep2026» but was issued 61 days ago, so it does not count"></a>
-        </div>
-        <div class="case__body">
-          <p class="eyebrow"><span class="es">Caso 02 · Compras · Práctica profesional</span><span class="en">Case 02 · Procurement · Internship</span></p>
-          <h3 id="t-radar">Supplier Radar</h3>
-          <p class="case__lede"><span class="es">En mi práctica de compras armé el seguimiento de proveedores y contratos. Aquí lo rehíce en público, con pruebas y datos ficticios.</span><span class="en">In my procurement internship I built the supplier and contract tracking. Here I rebuilt it in public, with tests and fictional data.</span></p>
-          <dl class="case__grid">
-            <div><dt><span class="es">Problema</span><span class="en">Problem</span></dt>
-              <dd><span class="es">Había que pedirle los documentos a cada proveedor uno por uno y después buscar las respuestas en Gmail. Y la columna de «estado», la que decía quién estaba al día, nadie la actualizaba.</span><span class="en">We had to ask each supplier for their documents one by one and then dig the replies out of Gmail. And the “status” column, the one that said who was up to date, nobody kept current.</span></dd></div>
-            <div><dt><span class="es">Qué hice</span><span class="en">What I built</span></dt>
-              <dd><span class="es">Nadie me lo pidió y no había presupuesto. Igual hice cuatro automatizaciones para el área: revisar los documentos de los proveedores, la matriz de contratos, la carga de facturas y la sincronización de carpetas. Supplier Radar rehace lo principal. Pide los documentos y lee las respuestas. Decide quién escribió y qué tan seguro está. Abre cada adjunto, aunque sea una foto del celular, para saber qué documento es y si sigue vigente. Y el tablero lo calcula solo con fechas.</span><span class="en">Nobody asked me to, and there was no budget. I still built four automations for the team: supplier document checks, the contract matrix, invoice upload and folder sync. Supplier Radar rebuilds the core. It requests the documents and reads the replies. It decides who wrote and how sure it is. It opens every attachment, even a phone photo, to tell which document it is and whether it is still valid. And it computes the dashboard from dates only.</span></dd></div>
-            <div class="case__decision"><dt><span class="es">Lo que decidí y por qué</span><span class="en">What I decided and why</span></dt>
-              <dd><span class="es">Pensé en usar una IA para leer los correos, pero mandar esos datos a otro servicio se salía de lo que cubría el consentimiento. Por eso armé un motor de reglas. Y lo hice estricto a propósito: si confirma por error, un proveedor queda «al día» sin estarlo. Si manda uno de más a revisión, a la persona le cuesta diez segundos.</span><span class="en">I thought about using an AI to read the emails, but sending that data to another service went beyond what the consent covered. So I built a rules engine. And I made it strict on purpose: if it confirms by mistake, a supplier shows as up to date when it isn't. If it sends one too many to review, it costs a person ten seconds.</span></dd></div>
-          </dl>
-          <ul class="results">
-            <li><b>4</b> <span class="es">automatizaciones entregadas con acta (agosto de 2026), base de mi trabajo de grado</span><span class="en">automations handed over with formal sign-off (August 2026), the basis of my degree project</span></li>
-            <li><b>159/201</b> <span class="es">fotos difíciles de documentos ficticios leídas bien (poca luz, WhatsApp, fax, arrugadas, con sello), y 0 aplicadas solas con un error</span><span class="en">hard photos of fictional documents read right (dim light, WhatsApp, fax, crumpled, stamped), and 0 applied on their own with a mistake</span></li>
-            <li><b>0</b> <span class="es">herramientas de pago: el reconocimiento de texto es el de Google Drive</span><span class="en">paid tools: text recognition is Google Drive's own</span></li>
-            <li><b>SPF/DMARC</b> <span class="es">si Gmail no verifica al remitente, nunca confirma: lo manda a revisión</span><span class="en">if Gmail cannot verify the sender, it never confirms: it goes to review</span></li>
-          </ul>
-          <p class="gap"><b><span class="es">Lo que falta:</span><span class="en">What is missing:</span></b> <span class="es">todavía no he probado el lector de Google Drive en un Gmail real. Y con poca luz o con fotos de WhatsApp en baja calidad, muchos documentos se quedan para que los revise una persona.</span><span class="en">I haven't tried Google Drive's reader on a real Gmail account yet. And with dim light or low-quality WhatsApp photos, many documents are left for a person to review.</span></p>
-          <ul class="tags" aria-label="Herramientas" data-en-aria-label="Tools">
-            <li>Google Apps Script</li><li>Sheets</li><li>Gmail</li><li>Drive</li><li>OCR</li><li>AppSheet</li><li>JavaScript</li><li>Node</li><li>GitHub Actions</li>
-          </ul>
-          <p class="links">
-            <a class="btn btn--small btn--primary" href="https://dsergio909.github.io/supplier-radar/" rel="noopener"><span class="es">Demo completa ↗</span><span class="en">Full demo ↗</span></a>
-            <a class="btn btn--small" href="https://github.com/Dsergio909/supplier-radar" rel="noopener"><span class="es">Código ↗</span><span class="en">Code ↗</span></a>
-            <a class="btn btn--small btn--ghost" href="#pruebalo"><span class="es">Probarlo aquí ↑</span><span class="en">Try it here ↑</span></a>
-          </p>
-        </div>
-      </article>
 
       <!-- PROYECTOS PARA USUARIOS REALES -->
       <section class="ur" id="usuarios-reales" aria-labelledby="ur-titulo">
@@ -601,9 +827,11 @@
           <p class="ur__intro"><span class="es">Herramientas para personas que las necesitaban en su trabajo. Dirigí el desarrollo con IA (Claude Code y Antigravity) y audité cada versión contra sus datos. Las cifras salen de las pruebas reales; las imágenes y la demo usan datos 100&nbsp;% inventados. El código real no es público.</span><span class="en">Tools for people who needed them at work. I directed the build with AI (Claude Code and Antigravity) and audited every version against their data. The figures come from the real tests; the images and the demo use 100% made-up data. The real code is not public.</span></p>
         </header>
 
-        <div class="ur__list">
+        <div class="filas">
 
-          <!-- USUARIO REAL 1 -->
+          <div class="fila" data-de="ur-validador">
+            <details>
+              <summary><span class="fila__t"><span class="es">Validador de incidencias</span><span class="en">Incident validator</span></span> <span class="fila__q"><span class="es">Revisa las incidencias de cada semana sin trabar Excel</span><span class="en">Checks each week's incidents without freezing Excel</span></span> <span class="fila__h">HTML · JavaScript</span></summary>
           <article class="ur-card" id="ur-validador" aria-labelledby="t-ur-validador">
             <div class="ur-card__text">
               <ul class="ur-badges">
@@ -653,59 +881,20 @@
               <figcaption><span class="es">Diagrama del flujo. No contiene empresas, marcas ni datos reales.</span><span class="en">Flow diagram. It contains no companies, brands or real data.</span></figcaption>
             </figure>
           </article>
+            </details>
+            <span class="fila__link"><span class="es">Código privado</span><span class="en">Private code</span></span>
+          </div>
 
-          <!-- USUARIO REAL 2 -->
-          <article class="ur-card" id="ur-envios" aria-labelledby="t-ur-envios">
-            <div class="ur-card__text">
-              <ul class="ur-badges">
-                <li class="ur-badge ur-badge--main"><span class="es">Proyecto independiente · Usuario real</span><span class="en">Independent project · Real user</span></li>
-                <li class="ur-badge"><span class="es">Análisis de datos</span><span class="en">Data analysis</span></li>
-                <li class="ur-badge"><span class="es">Automatización de procesos</span><span class="en">Process automation</span></li>
-              </ul>
-              <h4 id="t-ur-envios"><span class="es">Sistema de solicitudes de envío</span><span class="en">Shipping request system</span></h4>
-              <p class="ur-card__sub">Microsoft Forms → Excel → Power BI</p>
-              <dl class="ur-lines">
-                <div><dt><span class="es">Problema</span><span class="en">Problem</span></dt>
-                  <dd><span class="es">Los pedidos de envío llegaban sueltos en distintos mensajes. Cada guía se armaba a mano, buscando ciudad, dirección, peso y tarifa uno por uno.</span><span class="en">Shipping requests arrived scattered across different messages. Every waybill was put together by hand, looking up city, address, weight and rate one by one.</span></dd></div>
-                <div><dt><span class="es">Qué dirigí</span><span class="en">What I directed</span></dt>
-                  <dd><span class="es">Cada solicitud entra por un formulario. El libro de Excel la parte en una fila por tienda, calcula zona, peso y tarifa, y deja lista la plantilla para la carga masiva. Power BI muestra 9 indicadores.</span><span class="en">Every request comes in through a form. The Excel workbook splits it into one row per store, works out zone, weight and rate, and leaves the bulk-upload template ready. Power BI shows 9 KPIs.</span></dd></div>
-                <div><dt><span class="es">Lo que atrapó la auditoría</span><span class="en">What the audit caught</span></dt>
-                  <dd><span class="es">En las pruebas con el formulario real, Forms metió una columna nueva en medio de las respuestas. Las fórmulas con letra fija se corrieron y mezclaron tienda, tipo y unidades.</span><span class="en">While testing with the real form, Forms inserted a new column in the middle of the responses. Formulas with fixed column letters shifted and mixed up store, type and units.</span></dd></div>
-              </dl>
-              <table class="ur-receipt">
-                <caption><span class="es">Recibo de auditoría</span><span class="en">Audit receipt</span></caption>
-                <tbody>
-                  <tr><th scope="row"><span class="es">Resultado medido</span><span class="en">Measured result</span></th>
-                    <td><span class="es">Entró en uso real el 23 de noviembre de 2026, después de 2 semanas de trabajo con la usuaria. Cada cambio se probó primero en una copia y después pasó al libro real</span><span class="en">Went into real use on November 23, 2026, after 2 weeks of work with the user. Every change was tested on a copy first and then moved to the real workbook</span></td></tr>
-                  <tr><th scope="row"><span class="es">Pruebas</span><span class="en">Tests</span></th>
-                    <td><span class="es">24 pruebas automáticas y una prueba con Excel real (COM) que mete una columna en medio y compara celda por celda: mismos valores, 0 errores</span><span class="en">24 automated tests plus a real Excel (COM) test that inserts a column in the middle and compares cell by cell: same values, 0 errors</span></td></tr>
-                  <tr><th scope="row"><span class="es">Qué arreglamos</span><span class="en">What we fixed</span></th>
-                    <td><span class="es">Cada campo se busca por el título de su columna (COINCIDIR e INDICE), no por la letra</span><span class="en">Every field is found by its column title (MATCH and INDEX), not by its letter</span></td></tr>
-                  <tr><th scope="row"><span class="es">Lo que falta</span><span class="en">What is missing</span></th>
-                    <td><span class="es">El ahorro de tiempo del tablero es un cálculo, no una medición. El Power BI de muestra todavía no está en el repositorio.</span><span class="en">The time saved on the dashboard is a calculation, not a measurement. The sample Power BI file is not in the repository yet.</span></td></tr>
-                </tbody>
-              </table>
-              <p class="ur-actions">
-                <a class="btn btn--small btn--primary" href="https://github.com/Dsergio909/solicitudes-envio-demo" rel="noopener"><span class="es">Repositorio público ↗</span><span class="en">Public repository ↗</span></a>
-                <span class="ur-note"><span class="es">Referencia disponible: pídemela por mensaje privado</span><span class="en">Reference available: ask me in a private message</span></span>
-              </p>
-            </div>
-            <figure class="ur-card__visual">
-              <div class="ur-frame ur-ba">
-                <div>
-                  <p class="ur-ba__label"><span class="es">Antes: registro a mano de cada envío</span><span class="en">Before: every shipment logged by hand</span></p>
-                  <a href="img/usuarios-envios-antes.webp" aria-label="Ver en grande la captura de antes" data-en-aria-label="View the before screenshot full size"><img src="img/usuarios-envios-antes.webp" width="857" height="336" loading="lazy" decoding="async" alt="Antes, con datos ficticios: histórico de envíos hechos a mano, con tienda, ciudad, zona, tipo de envío, unidades y peso" data-en-alt="Before, with fictional data: history of shipments handled by hand, with store, city, zone, shipment type, units and weight"></a>
-                </div>
-                <div>
-                  <p class="ur-ba__label ur-ba__label--after"><span class="es">Después: la plantilla de carga masiva sale sola</span><span class="en">After: the bulk-upload template fills itself</span></p>
-                  <a href="img/usuarios-envios-despues.webp" aria-label="Ver en grande la captura de después" data-en-aria-label="View the after screenshot full size"><img src="img/usuarios-envios-despues.webp" width="949" height="336" loading="lazy" decoding="async" alt="Después, con datos ficticios: hoja Gestión Masiva con dirección, ciudad, teléfono, tipo, unidades y peso ya calculados para cada tienda" data-en-alt="After, with fictional data: the bulk management sheet with address, city, phone, type, units and weight already worked out for each store"></a>
-                </div>
-              </div>
-              <figcaption><span class="es">Boceto público con datos 100&nbsp;% ficticios. No contiene empresas, marcas ni datos reales.</span><span class="en">Public mock-up with 100% fictional data. It contains no companies, brands or real data (screenshots in Spanish).</span></figcaption>
-            </figure>
-          </article>
+          <div class="fila" data-de="ur-envios" hidden>
+            <details>
+              <summary><span class="fila__t"><span class="es">Solicitudes de envío</span><span class="en">Shipping requests</span></span> <span class="fila__q"><span class="es">De pedidos sueltos en mensajes a un formulario y un Excel que arma las guías</span><span class="en">From loose messages to one form and a workbook that prepares the waybills</span></span> <span class="fila__h">Excel · Office Scripts · Power BI</span></summary>
+            </details>
+            <a class="fila__link" href="https://github.com/Dsergio909/solicitudes-envio-demo" rel="noopener"><span class="es">Código ↗</span><span class="en">Code ↗</span></a>
+          </div>
 
-          <!-- USUARIO REAL 3 -->
+          <div class="fila" data-de="ur-expedientes">
+            <details>
+              <summary><span class="fila__t"><span class="es">Expedientes en PDF</span><span class="en">Case files in PDF</span></span> <span class="fila__q"><span class="es">Une cada expediente en un solo PDF, por fecha</span><span class="en">Merges each case file into one PDF, by date</span></span> <span class="fila__h">Python · SharePoint</span></summary>
           <article class="ur-card" id="ur-expedientes" aria-labelledby="t-ur-expedientes">
             <div class="ur-card__text">
               <ul class="ur-badges">
@@ -755,6 +944,9 @@
               <figcaption><span class="es">Diagrama del flujo. No contiene entidades, personas ni datos reales.</span><span class="en">Flow diagram. It contains no organizations, people or real data.</span></figcaption>
             </figure>
           </article>
+            </details>
+            <span class="fila__link"><span class="es">Código privado</span><span class="en">Private code</span></span>
+          </div>
 
         </div>
       </section>
@@ -767,7 +959,10 @@
           <p class="ur__intro"><span class="es">Colaboro con FoxyMaker3D en sus videos de producto. Aquí cuento cómo se reparte el trabajo entre varias IA para sacarlos en serie, y qué pasó cuando ese reparto no se cumplió. Las cifras salen de los registros y del plan de diciembre de 2026.</span><span class="en">I collaborate with FoxyMaker3D on its product videos. This is how the work is split across several AIs to make them in series, and what happened when that split wasn't followed. The figures come from the logs and the December 2026 plan.</span></p>
         </header>
 
-        <div class="ur__list">
+        <div class="filas">
+          <div class="fila" data-de="ops-video">
+            <details>
+              <summary><span class="fila__t"><span class="es">Videos de producto con IA</span><span class="en">Product videos with AI</span></span> <span class="fila__q"><span class="es">Cómo se reparten el trabajo varias IA para sacar videos en serie</span><span class="en">How several AIs split the work to make videos in series</span></span> <span class="fila__h"><span class="es">IA local · Antigravity · Claude</span><span class="en">Local AI · Antigravity · Claude</span></span></summary>
           <article class="ur-card" id="ops-video" aria-labelledby="t-ops-video">
             <div class="ur-card__text">
               <ul class="ur-badges">
@@ -826,130 +1021,19 @@
               <figcaption><span class="es">Diagrama del proceso. No contiene productos ni datos de FoxyMaker3D.</span><span class="en">Process diagram. It contains no products or data from FoxyMaker3D.</span></figcaption>
             </figure>
           </article>
+            </details>
+            <a class="fila__link" href="#contenido"><span class="es">Ver los videos ↓</span><span class="en">See the videos ↓</span></a>
+          </div>
         </div>
       </section>
 
-      <!-- CASO 03 -->
-      <article class="case case--scout" id="caso-scout" aria-labelledby="t-scout">
-        <div class="case__media">
-          <a href="https://dsergio909.github.io/supplier-scout/" rel="noopener" aria-label="Abrir la demo de Supplier Scout" data-en-aria-label="Open the Supplier Scout demo"><img src="img/caso-scout.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Búsqueda real en Supplier Scout: dotación de aseo y papelería en Bogotá; proveedores nacionales de SECOP II que venden ambas cosas, con su alcance, contratos y un contrato de ejemplo (contactos difuminados)" data-en-alt="A real Supplier Scout search: cleaning and office supplies in Bogotá; national suppliers from SECOP II that sell both, with their reach, contracts and an example contract (contacts blurred)"></a>
-        </div>
-        <div class="case__body">
-          <p class="eyebrow"><span class="es">Caso 03 · Abastecimiento · Datos reales</span><span class="en">Case 03 · Sourcing · Real data</span></p>
-          <h3 id="t-scout">Supplier Scout</h3>
-          <p class="case__lede"><span class="es">Busca proveedores como lo hace compras: varias opciones para cada necesidad, no solo el negocio de la esquina.</span><span class="en">Finds suppliers the way purchasing does: several options for every need, not just the shop around the corner.</span></p>
-          <dl class="case__grid">
-            <div><dt><span class="es">Problema</span><span class="en">Problem</span></dt>
-              <dd><span class="es">Un mapa te dice quién está cerca. Pero en compras la pregunta es otra: ¿quién me surte y en qué condiciones? La papelería, el aseo o la dotación se le compran a distribuidores que despachan a todo el país y dan crédito, y esos no salen en ningún mapa. Además, hay que tener por lo menos tres cotizaciones.</span><span class="en">A map tells you who is nearby. But in purchasing the question is different: who can supply this, and on what terms? Stationery, cleaning supplies or uniforms are bought from distributors that ship nationwide and give credit, and those don't show up on any map. On top of that, you need at least three quotes.</span></dd></div>
-            <div><dt><span class="es">Qué hice</span><span class="en">What I built</span></dt>
-              <dd><span class="es">Una app web: escribes lo que necesitas en palabras normales («papelería», «recarga de extintores») y el lugar, y te muestra cuatro capas. Primero, los proveedores nacionales que ya le venden eso al Estado según SECOP II, empresas y personas naturales, con un contrato real de ejemplo y su contacto público. Segundo, mis proveedores con sus condiciones de pago. Tercero, negocios cercanos de OpenStreetMap con el tiempo en carro. Y cuarto, búsquedas listas en Google, LinkedIn y Facebook. Después arma la lista corta, los pedidos de cotización por WhatsApp o correo y el cuadro comparativo para Excel.</span><span class="en">A web app: you type what you need in plain words (“stationery”, “extinguisher refills”) and the place, and it shows you four layers. First, national suppliers that already sell that to the state according to SECOP II, companies and individuals, with a real example contract and their public contact. Second, my own suppliers with their payment terms. Third, nearby businesses from OpenStreetMap with driving time. And fourth, ready-made searches on Google, LinkedIn and Facebook. Then it builds the shortlist, the quote requests by WhatsApp or email and the comparison table for Excel.</span></dd></div>
-            <div class="case__decision"><dt><span class="es">Lo que decidí y por qué</span><span class="en">What I decided and why</span></dt>
-              <dd><span class="es">Preferí datos abiertos que se puedan comprobar antes que meter más funciones. Por eso uso SECOP II y OpenStreetMap, y no copio datos de Google, que no lo permite. También decidí incluir a las personas naturales, porque muchas veces son más baratas. Pero las protejo: su cédula nunca se muestra ni se guarda, y los contratos de «apoyo a la gestión» quedan por fuera.</span><span class="en">I chose open data that can be checked over adding more features. That's why I use SECOP II and OpenStreetMap, and I don't copy Google's data, which isn't allowed. I also decided to include individuals, because they are often cheaper. But I protect them: their ID number is never shown or saved, and quasi-staff contracts are left out.</span></dd></div>
-          </dl>
-          <ul class="results">
-            <li><b>58/58</b> <span class="es">proveedores nacionales comprobados por NIT en SECOP II, en 12 búsquedas reales</span><span class="en">national suppliers verified by tax ID in SECOP II, across 12 real searches</span></li>
-            <li><b>0</b> <span class="es">contratos de personal de apoyo y 0 cédulas en pantalla en la prueba en vivo</span><span class="en">quasi-staff contracts and 0 ID numbers on screen in the live check</span></li>
-            <li><b>3-9 s</b> <span class="es">por búsqueda, en computador y en celular</span><span class="en">per search, on desktop and on a phone</span></li>
-            <li><b>204</b> <span class="es">pruebas automáticas en integración continua</span><span class="en">automated tests in CI</span></li>
-          </ul>
-          <p class="gap"><b><span class="es">Lo que falta:</span><span class="en">What is missing:</span></b> <span class="es">la capa nacional solo sirve para Colombia. Y SECOP muestra a quién le vende al Estado, no todo el mercado. El mapa abierto no encontró nada en 6 de 12 búsquedas; por eso es solo una de las cuatro capas.</span><span class="en">the national layer only works for Colombia. And SECOP shows who sells to the state, not the whole market. The open map found nothing in 6 of 12 searches; that's why it is just one of the four layers.</span></p>
-          <ul class="tags" aria-label="Herramientas" data-en-aria-label="Tools">
-            <li>JavaScript</li><li>SECOP II</li><li>OpenStreetMap</li><li>OSRM</li><li>Playwright</li><li>GitHub Actions</li><li>Claude API</li>
-          </ul>
-          <p class="links">
-            <a class="btn btn--small btn--primary" href="https://dsergio909.github.io/supplier-scout/" rel="noopener"><span class="es">Demo ↗</span><span class="en">Demo ↗</span></a>
-            <a class="btn btn--small" href="https://github.com/Dsergio909/supplier-scout" rel="noopener"><span class="es">Código ↗</span><span class="en">Code ↗</span></a>
-          </p>
-        </div>
-      </article>
-
-      <!-- CASO 04 -->
-      <article class="case case--cotejo" id="caso-cotejo" aria-labelledby="t-cotejo">
-        <div class="case__media">
-          <a href="https://dsergio909.github.io/mesa-de-cotejo/" rel="noopener" aria-label="Abrir la demo de la Mesa de Cotejo" data-en-aria-label="Open the Cotejo Desk demo"><img src="img/caso-cotejo.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Mesa de Cotejo: un reclamo en riesgo de silencio en el día hábil 14, con su reloj legal, la recomendación y el aviso de doble firma" data-en-alt="Cotejo Desk: a claim at risk of deemed approval on business day 14, with its legal clock, the recommendation and the two-signature notice"></a>
-        </div>
-        <div class="case__body">
-          <p class="eyebrow"><span class="es">Caso 04 · Crédito y fraude · Cumplimiento legal</span><span class="en">Case 04 · Credit and fraud · Legal compliance</span></p>
-          <h3 id="t-cotejo">Mesa de Cotejo</h3>
-          <p class="case__lede"><span class="es">Una mesa de trabajo para que una entidad de crédito atienda los reclamos por suplantación de identidad sin que se le venza ningún plazo de la Ley 2573 de 2026. Con datos ficticios.</span><span class="en">An operations desk for a lender to handle identity-theft claims without missing any deadline of Colombia’s Law 2573 of 2026. Fictitious data.</span></p>
-          <dl class="case__grid">
-            <div><dt><span class="es">Problema</span><span class="en">Problem</span></dt>
-              <dd><span class="es">Desde el 19 de noviembre de 2026, quien da crédito tiene que suspender el cobro de inmediato, cotejar los documentos en 10 días hábiles y responder en 15. Si no responde a tiempo, el reclamo se entiende resuelto a favor del cliente y la entidad se expone a sanción. Y no puede decidir sola que no hubo suplantación: eso lo decide un juez.</span><span class="en">Since November 19, 2026, lenders must suspend collections immediately, cross-check documents within 10 business days and respond within 15. A late response means the claim is deemed resolved in the customer’s favor and the lender faces sanctions. And the lender cannot rule on its own that there was no identity theft: only a judge can.</span></dd></div>
-            <div><dt><span class="es">Qué hice</span><span class="en">What I built</span></dt>
-              <dd><span class="es">Cada caso tiene un reloj legal que cuenta días hábiles con los festivos de Colombia. La evidencia suma puntos, y cada punto dice por qué. Si varios reclamos comparten dispositivo, teléfono, dirección o asesor, la mesa los une como una posible red de fraude. Las exoneraciones grandes necesitan dos firmas. Todo queda en una bitácora encadenada con SHA-256, y la mesa deja listos los borradores de las cartas al cliente. Cada paso real (aviso a centrales, cotejo, denuncias, DIAN) se registra con su fecha. Funciona en español, inglés y portugués.</span><span class="en">Every case has a legal clock that counts business days with Colombian holidays. Evidence adds up points, and every point says why. If several claims share a device, phone, address or sales advisor, the desk links them as a possible fraud network. Large write-offs need two signatures. Everything goes into a SHA-256 chained log, and the desk drafts the letters to the customer. Every real step (credit bureau notice, cross-check, criminal complaints, tax authority) is recorded with its date. It works in Spanish, English and Portuguese.</span></dd></div>
-            <div class="case__decision"><dt><span class="es">Lo que decidí y por qué</span><span class="en">What I decided and why</span></dt>
-              <dd><span class="es">Las fechas legales las calcula el código con reglas fijas, nunca la IA. Y no hay botón de «rechazar», porque la ley no lo permite. La IA resume y explica; cada decisión la aprueba una persona.</span><span class="en">Legal dates are worked out by code with fixed rules, never by AI. And there is no “reject” button, because the law doesn't allow it. AI summarizes and explains; a person approves every decision.</span></dd></div>
-          </dl>
-          <ul class="results">
-            <li><b>113</b> <span class="es">pruebas automáticas; 37 son casos reales comparados con un calendario de festivos escrito a mano, aparte del de la app</span><span class="en">automated tests; 37 are real-world cases checked against a hand-written holiday calendar, separate from the app’s own</span></li>
-            <li><b>24/24</b> <span class="es">fallas corregidas tras dos auditorías independientes, una con el texto oficial de la ley</span><span class="en">issues fixed after two independent audits, one against the official text of the law</span></li>
-            <li><b>12</b> <span class="es">obligaciones legales por caso, cada una con su artículo y su fecha límite</span><span class="en">legal obligations per case, each with its article and deadline</span></li>
-            <li><b>0</b> <span class="es">fallas de accesibilidad WCAG 2.2 AA (axe-core) en 3 idiomas</span><span class="en">WCAG 2.2 AA accessibility violations (axe-core) in 3 languages</span></li>
-          </ul>
-          <p class="gap"><b><span class="es">Lo que falta:</span><span class="en">What is missing:</span></b> <span class="es">es un prototipo que corre en el navegador. Para usarlo en una entidad de verdad le falta un servidor con base de datos compartida e inicio de sesión con roles. También, la conexión con las centrales de riesgo y la cobranza. Y dos puntos de la ley necesitan la opinión de un abogado.</span><span class="en">it is a prototype that runs in the browser. A real lender would also need a server with a shared database, role-based sign-in and connections to credit bureaus and collections. Two legal points need a lawyer’s opinion.</span></p>
-          <ul class="tags" aria-label="Herramientas" data-en-aria-label="Tools">
-            <li>JavaScript</li><li>Node</li><li>SHA-256</li><li>Union-find</li><li>axe-core</li><li>Claude</li><li>Gemini</li>
-          </ul>
-          <p class="links">
-            <a class="btn btn--small btn--primary" href="https://dsergio909.github.io/mesa-de-cotejo/" rel="noopener"><span class="es">Demo ↗</span><span class="en">Demo ↗</span></a>
-            <a class="btn btn--small" href="https://github.com/Dsergio909/mesa-de-cotejo" rel="noopener"><span class="es">Código ↗</span><span class="en">Code ↗</span></a>
-          </p>
-        </div>
-      </article>
-
-      <!-- CASO 05 -->
-      <article class="case case--foxy" id="caso-foxy" aria-labelledby="t-foxy">
-        <div class="case__media case__media--diagram">
-          <svg viewBox="0 0 400 430" role="img" aria-labelledby="dg-t" class="diagram">
-            <title id="dg-t" data-en-text="Sergio directs and verifies; a knowledge base coordinates a 3D design agent, a marketing agent and a local dashboard">Sergio dirige y verifica; una base de conocimiento coordina a un agente de diseño 3D, uno de marketing y un panel local</title>
-            <g class="dg-lines">
-              <path d="M200 70 V110"/><path d="M200 188 V220 M70 220 H330 M70 220 V250 M200 220 V250 M330 220 V250"/>
-              <path class="dg-cross" d="M70 336 C70 386 200 386 200 336 M200 336 C200 386 330 386 330 336"/>
-            </g>
-            <g class="dg-node dg-node--pink"><rect x="100" y="10" width="200" height="60"/><text x="200" y="36" class="dg-h">SERGIO</text>
-              <text x="200" y="57" class="es">dirige y verifica</text><text x="200" y="57" class="en">directs and verifies</text></g>
-            <g class="dg-node dg-node--green"><rect x="80" y="110" width="240" height="78"/><text x="200" y="137" class="dg-h"><tspan class="es">CEREBRO</tspan><tspan class="en">BRAIN</tspan></text>
-              <text x="200" y="158" class="es">base de conocimiento</text><text x="200" y="158" class="en">knowledge base</text><text x="200" y="177" class="dg-s">Obsidian · Git</text></g>
-            <g class="dg-node dg-node--blue"><rect x="10" y="250" width="120" height="86"/><text x="70" y="278" class="dg-h"><tspan class="es">DISEÑO 3D</tspan><tspan class="en">3D DESIGN</tspan></text>
-              <text x="70" y="301" class="dg-s">Blender</text><text x="70" y="319" class="dg-s">Bambu Studio</text></g>
-            <g class="dg-node dg-node--amber"><rect x="140" y="250" width="120" height="86"/><text x="200" y="278" class="dg-h">MARKETING</text>
-              <text x="200" y="301" class="dg-s">ComfyUI · GIMP</text><text x="200" y="319" class="dg-s">DaVinci</text></g>
-            <g class="dg-node dg-node--violet"><rect x="270" y="250" width="120" height="86"/><text x="330" y="278" class="dg-h"><tspan class="es">PANEL</tspan><tspan class="en">DASHBOARD</tspan></text>
-              <text x="330" y="301" class="dg-s">FastAPI</text><text x="330" y="319" class="dg-s">SQLite · Ollama</text></g>
-            <text x="200" y="414" class="dg-s dg-tag es">avisos entre áreas</text><text x="200" y="414" class="dg-s dg-tag en">cross-area notices</text>
-          </svg>
-        </div>
-        <div class="case__body">
-          <p class="eyebrow"><span class="es">Caso 05 · Colaboración · Agentes de IA</span><span class="en">Case 05 · Collaboration · AI agents</span></p>
-          <h3 id="t-foxy">FoxyMaker3D</h3>
-          <p class="case__lede"><span class="es">Un taller de impresión 3D con el que colaboro. El diseño, la producción y el marketing los hacen agentes de IA; yo los dirijo y reviso lo que entregan.</span><span class="en">A 3D printing shop I collaborate with. Design, production and marketing are done by AI agents; I direct them and check what they deliver.</span></p>
-          <dl class="case__grid">
-            <div><dt><span class="es">Problema</span><span class="en">Problem</span></dt>
-              <dd><span class="es">Hay que pasar de una idea a un producto que se pueda imprimir, y de ahí a las piezas de venta. Y todo sin perder calidad, sin que cada área diga una cosa distinta y sin pagar herramientas.</span><span class="en">The work goes from an idea to a product that can be printed, and from there to sales content, without losing quality, without each area saying something different and without paying for tools.</span></dd></div>
-            <div><dt><span class="es">Qué hice</span><span class="en">What I built</span></dt>
-              <dd><span class="es">Con Claude Code armé agentes de diseño 3D y de marketing. Se conectan a Blender, Bambu Studio, DaVinci Resolve, GIMP e Inkscape, y todos leen las mismas notas en Obsidian, donde un área le deja avisos a la otra. También hice un panel que corre en mi computador (FastAPI, SQLite y HTMX). Ahí los precios y las medidas salen solo del inventario, y tiene un radar de tendencias y un redactor con IA local (Ollama). El método de costos lo publiqué como plantilla con datos inventados: cuánto cuesta de verdad cada pieza, a qué precio venderla y una cotización en n8n que cuenta cuántas placas ocupa el pedido y que yo apruebo antes de que salga.</span><span class="en">With Claude Code I set up 3D design and marketing agents. They connect to Blender, Bambu Studio, DaVinci Resolve, GIMP and Inkscape, and they all read the same notes in Obsidian, where one area leaves notices for the other. I also built a dashboard that runs on my computer (FastAPI, SQLite and HTMX). Prices and sizes there come only from the inventory, and it has a trend radar and a local-AI copywriter (Ollama). I published the costing method as a template with made-up data: what each piece really costs, what to charge for it, and an n8n quote that counts how many plates the order takes and that I approve before it goes out.</span></dd></div>
-            <div class="case__decision"><dt><span class="es">Lo que decidí y por qué</span><span class="en">What I decided and why</span></dt>
-              <dd><span class="es">Nada está «listo» hasta que lo veo y lo compruebo. Antes de imprimir, cada diseño pasa por scripts que rebanan el modelo y revisan partes en el aire, grosores y encajes. Y antes de agrandar algo, lo acoto: una auditoría con 189 agentes al tiempo dejó 165 sin terminar; con 9 agentes bien acotados, terminaron los 9.</span><span class="en">Nothing is “done” until I have seen it and checked it. Before printing, every design goes through scripts that slice the model and check floating parts, wall thickness and fits. And before going bigger, I narrow the scope: an audit with 189 agents at once left 165 unfinished; with 9 well-scoped agents, all 9 finished.</span></dd></div>
-          </dl>
-          <ul class="results">
-            <li><b><span class="es">3.213</span><span class="en">3,213</span></b> <span class="es">líneas de notas migradas y verificadas una a una: 0 perdidas, 0 enlaces rotos</span><span class="en">lines of notes migrated and checked one by one: 0 lost, 0 broken links</span></li>
-            <li><b><span class="es">53k a 31k</span><span class="en">53k to 31k</span></b> <span class="es">tokens de contexto inicial de un agente (aproximado), tras reorganizar sus notas</span><span class="en">tokens of starting context for an agent (approximate), after reorganising its notes</span></li>
-            <li><b>46</b> <span class="es">pruebas automáticas en el panel; su radar leyó 285 videos de 14 cuentas</span><span class="en">automated tests in the dashboard; its radar read 285 videos from 14 accounts</span></li>
-            <li><b>24</b> <span class="es">diseños de temporada rebanados con tiempo y gramos reales del rebanador</span><span class="en">seasonal designs sliced with real print time and grams from the slicer</span></li>
-          </ul>
-          <p class="gap"><b><span class="es">Lo que falta:</span><span class="en">What is missing:</span></b> <span class="es">el código del panel es privado porque tiene datos del taller con el que colaboro. Y los 24 faroles de temporada todavía no tienen la prueba física de calor.</span><span class="en">the dashboard code is private because it holds data from the shop I collaborate with. And the 24 seasonal lanterns still haven't had their physical heat test.</span></p>
-          <ul class="tags" aria-label="Herramientas" data-en-aria-label="Tools">
-            <li>Claude Code</li><li>MCP</li><li>Python</li><li>Blender</li><li>Bambu Studio CLI</li><li>Obsidian</li><li>FastAPI</li><li>SQLite</li><li>Ollama</li><li>Power BI</li><li>n8n</li>
-          </ul>
-          <p class="links">
-            <a class="btn btn--small" href="https://github.com/Dsergio909/taller3d-costos" rel="noopener"><span class="es">Plantilla de costos ↗</span><span class="en">Costing template ↗</span></a>
-            <a class="btn btn--small btn--ghost" href="#contenido"><span class="es">Ver el contenido que produce ↓</span><span class="en">See the content it produces ↓</span></a>
-          </p>
-        </div>
-      </article>
     </div>
 
     <h3 class="content__sub extra__title" id="tambien"><span class="es">También hice</span><span class="en">I also built</span></h3>
+    <div class="filas">
+    <div class="fila" data-de="ojo">
+      <details>
+        <summary><span class="fila__t">Ojo del mundo</span> <span class="fila__q"><span class="es">Dibuja un mundo de Minecraft en 3D para que Claude lo revise</span><span class="en">Draws a Minecraft world in 3D so Claude can review it</span></span> <span class="fila__h">Python · MCP</span></summary>
     <article class="side" id="ojo" aria-labelledby="t-ojo">
       <div class="side__media">
         <a href="https://github.com/Dsergio909/ojo-del-mundo" rel="noopener" aria-label="Abrir el código del Ojo del mundo" data-en-aria-label="Open the Ojo del mundo code"><img src="img/ojo-del-mundo.webp" width="1100" height="760" loading="lazy" decoding="async" alt="Un castillo de Minecraft dibujado por el Ojo del mundo desde sus archivos, en perspectiva tipo dron" data-en-alt="A Minecraft castle drawn by Ojo del mundo from its save files, in drone-like perspective"></a>
@@ -968,6 +1052,10 @@
         </p>
       </div>
     </article>
+      </details>
+      <a class="fila__link" href="https://github.com/Dsergio909/ojo-del-mundo" rel="noopener"><span class="es">Código ↗</span><span class="en">Code ↗</span></a>
+    </div>
+    </div>
   </div>
 </section>
 

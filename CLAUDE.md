@@ -9,6 +9,7 @@ Portafolio de Sergio García: una página estática en español e inglés, publi
 - La página en español y en inglés, a 1280 y a 375 px de ancho: sin errores en consola y sin desborde.
 - Los enlaces `?rol=datos`, `?rol=automatizacion`, `?rol=ia` y `?rol=contenido`: cada uno pone primero lo suyo.
 - Los 5 casos de la demo del correo, con y sin «Gmail verificó».
+- La lista «Más proyectos»: cada línea abre su tarjeta, y los enlaces con `#` abren la que toca.
 - Que ningún enlace esté roto.
 
 ## Reglas

@@ -119,7 +119,7 @@ h1 mark { background: none; color: inherit; }
 .hero .btn:hover { background: var(--bar-2); border-color: var(--bar-muted); }
 .hero .btn--primary { background: var(--brand); border-color: var(--brand); color: var(--brand-ink); }
 .hero .btn--primary:hover { background: var(--brand-hover); border-color: var(--brand-hover); color: var(--brand-ink); }
-.hero .btn--ghost { border-color: transparent; text-decoration: underline; text-underline-offset: 4px; }
+.hero .btn--ghost { padding-inline: 0; border-color: transparent; text-decoration: underline; text-underline-offset: 4px; }
 
 .status { display: flex; align-items: center; gap: 8px; font: 500 14px/1.3 var(--sans); color: var(--bar-text); margin-bottom: 14px; }
 .dot { width: 8px; height: 8px; background: #3fbf86; border-radius: 50%; flex: none; }
@@ -165,8 +165,35 @@ body[data-rol="contenido"] #fit-contenido { display: block; }
    para que el teclado y el lector de pantalla sigan el mismo orden que se ve */
 .flow, .cases { display: flex; flex-direction: column; }
 .first { display: flex; flex-direction: column; gap: 24px; }
-.first[hidden] { display: none; }
 .first .ur__title { margin-bottom: 0; }
+
+/* Los demás proyectos, uno por línea: qué resuelve, herramientas y enlace. Al abrir la fila sale la tarjeta completa */
+.filas { border-top: 1px solid var(--line); }
+.fila { position: relative; border-bottom: 1px solid var(--line); }
+.fila[hidden] { display: none; }
+.fila summary {
+  display: grid; grid-template-columns: 14px minmax(0, 1fr); gap: 2px 10px; align-items: baseline;
+  padding: 12px 0; cursor: pointer; list-style: none; font-size: 15px; line-height: 1.45;
+}
+.fila summary::-webkit-details-marker { display: none; }
+.fila summary::before { content: '+'; color: var(--brand); font-weight: 600; }
+.fila details[open] summary::before { content: '\2212'; }
+.fila summary > * { grid-column: 2; }
+.fila summary:hover .fila__t { color: var(--brand); text-decoration: underline; text-underline-offset: 3px; }
+.fila__t { font-weight: 600; padding-right: 110px; }
+.fila__q { color: var(--muted); }
+.fila__h { font-size: 13.5px; color: var(--faint); }
+.fila__link { position: absolute; top: 0; right: 0; padding: 12px 0; font-size: 14px; line-height: 1.55; white-space: nowrap; }
+span.fila__link { color: var(--faint); }
+@media (min-width: 900px) {
+  .fila summary { grid-template-columns: 14px 225px minmax(0, 1fr) 215px; column-gap: 14px; }
+  .fila summary > * { grid-column: auto; }
+  .fila summary { padding-right: 119px; }
+  .fila__t { padding-right: 0; }
+  .fila__link { width: 105px; }
+}
+.fila details[open] { padding-bottom: 20px; }
+.fila details[open] + .fila__link { display: none; }
 
 /* ---------- Secciones ---------- */
 .block { padding: 56px 0; }
@@ -318,7 +345,7 @@ body[data-rol="contenido"] #fit-contenido { display: block; }
   :root { --bg: #fff; --surface: #fff; --layer: #fff; --line: #bbb; --text: #111; --muted: #444; --bar: #fff; --bar-2: #fff; --bar-line: #bbb; --bar-text: #111; --bar-muted: #444; --bar-accent: #0b6b66; }
   body { background: #fff; font-size: 11pt; }
   h1, .stat strong { color: #111 !important; }
-  .top, .skip, .lens, #pruebalo, .reel, .cta, .links, .dg-lines { display: none !important; }
+  .top, .skip, .lens, #pruebalo, .reel, .cta, .links, .dg-lines, .fila__link { display: none !important; }
   .case, .stat, .mini, .rules li, .now { break-inside: avoid; }
   .case__media { display: none; }
   .case { grid-template-columns: 1fr !important; }
@@ -383,13 +410,15 @@ body[data-rol="contenido"] #fit-contenido { display: block; }
 
 /* ---------- Proyectos independientes para usuarios reales (dic 2026) ----------
    Va dentro de la lista de casos, después de Supplier Radar. Bordes finos, sin sombras ni degradados, un solo acento. */
-.ur { border-top: 1px solid var(--line); padding: 32px 0 16px; margin-top: 8px; }
-@media (min-width: 768px) { .ur { padding-top: 48px; } }
-.ur__head { max-width: 760px; margin-bottom: 24px; }
-.ur__title { font-family: var(--head); font-weight: 700; font-size: 26px; line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 10px; color: var(--text); }
-@media (min-width: 768px) { .ur__title { font-size: 32px; } }
-.ur__intro { font-size: 15px; color: var(--muted); margin: 0; }
-.ur__list { display: grid; gap: 28px; }
+.ur { padding: 8px 0 0; }
+.ur[hidden] { display: none; }
+.ur__head { margin-bottom: 10px; }
+.ur__head .eyebrow { margin-bottom: 2px; }
+.ur__title { font-family: var(--head); font-weight: 700; font-size: 19px; line-height: 1.25; letter-spacing: -0.01em; margin-bottom: 4px; color: var(--text); }
+#primero-titulo, #mas-titulo { font-size: 26px; letter-spacing: -0.02em; }
+@media (min-width: 768px) { #primero-titulo, #mas-titulo { font-size: 32px; } }
+#mas-proyectos { border-top: 1px solid var(--line); padding-top: 32px; margin-top: 8px; }
+.ur__intro { font-size: 14px; line-height: 1.5; color: var(--muted); margin: 0; }
 .ur-card { display: grid; gap: 20px; background: var(--surface); border: 1px solid var(--line); border-radius: 4px; padding: 18px; }
 @media (min-width: 768px) { .ur-card { padding: 28px; } }
 @media (min-width: 1000px) { .ur-card { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 28px; align-items: start; } }
